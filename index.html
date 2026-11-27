@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Su Shi (苏轼, Su Dongpo, 1037–1101): his whole life and poems as a Chinese handscroll that unrolls right to left.">
+<meta property="og:title" content="不系之舟 · An Untethered Boat">
+<meta property="og:description" content="The life and poems of Su Shi, 1037–1101, unrolled as a handscroll.">
+<meta property="og:type" content="website">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.4 system-ui,sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>An Untethered Boat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap">
+<style>
+/* Layout: one handscroll unrolled right-to-left; a single ink river carries a boat through 64 years. */
+:root{
+  --paper:#e2d5ba;      /* aged silk */
+  --card:#e9dec7;
+  --ink:#1e1b17;        /* pine-soot ink */
+  --seal:#a2301c;       /* cinnabar seal paste */
+  --moss:#56705f;       /* malachite, for the map route */
+  --moon:#f0e8d5;
+  --sun:#d49a3a;
+  --brush:"Ma Shan Zheng","STKaiti","KaiTi","Kaiti SC",serif;
+  --zh:"Noto Serif SC","Songti SC","SimSun",serif;
+  --en:"Cormorant Garamond","EB Garamond",Garamond,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --grain:.42;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#15130f; --card:#1d1a15; --ink:#e3d8c1; --seal:#d4593e; --moss:#8fae9a; --moon:#efe5cc; --sun:#e2b25a; --grain:.14;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15130f; --card:#1d1a15; --ink:#e3d8c1; --seal:#d4593e; --moss:#8fae9a; --moon:#efe5cc; --sun:#e2b25a; --grain:.14;
+  color-scheme:dark;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--en);-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:var(--grain);mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .18  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+
+/* ---------- stage ---------- */
+#scroller{position:relative}
+#stage{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:hidden}
+.layer{position:absolute;top:0;left:0;height:100%;color:var(--ink);pointer-events:none;will-change:transform}
+#far{z-index:0}#mid{z-index:0}
+#track{position:absolute;top:0;left:0;height:100%;width:max-content;display:flex;flex-direction:row-reverse;z-index:1;will-change:transform}
+#near{position:absolute;top:0;left:0;z-index:0;pointer-events:none;color:var(--ink)}
+#rain{position:absolute;inset:0;z-index:2;pointer-events:none}
+#glow{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--sun) 38%,transparent),transparent 58%)}
+#boat{position:absolute;left:50%;top:0;width:66px;margin-left:-33px;z-index:3;color:var(--ink);opacity:0;transition:opacity .8s;pointer-events:none}
+
+/* ---------- panels ---------- */
+.panel{position:relative;z-index:1;flex:none;height:100%;box-sizing:border-box;display:flex;flex-direction:row-reverse;align-items:center;
+  gap:clamp(30px,3.6vw,64px);padding:100px clamp(56px,6vw,128px) calc(var(--H,700px)*.29);color:var(--ink)}
+.panel.night{color:var(--paper)}
+.panel.night::before{content:"";position:absolute;inset:78px 0 calc(var(--H,700px)*.235) 0;background:var(--ink);opacity:.92;z-index:-1;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.ph{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.ph-top{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:12px}
+.place{writing-mode:vertical-rl;font-family:var(--brush);font-weight:400;font-size:clamp(52px,9.5svh,100px);line-height:1;margin:0;letter-spacing:.04em}
+.place.long{font-size:clamp(40px,6.6svh,70px)}
+.seal{writing-mode:vertical-rl;background:var(--seal);color:var(--paper);font-family:var(--brush);font-size:17px;line-height:1.05;padding:7px 4px;border-radius:2px;filter:url(#rough);
+  opacity:.92;transition:transform .55s cubic-bezier(.2,1.5,.4,1),opacity .55s}
+[data-reveal]:not(.on) .seal{opacity:.35;transform:scale(1.22) rotate(-5deg)}
+.meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
+.meta .py{font-family:var(--en);font-style:italic;font-size:19px}
+.meta .enp{font-family:var(--en);font-size:15px;opacity:.8}
+.meta .era{font-family:var(--zh);font-size:12.5px;opacity:.75;margin-top:6px}
+.meta .yrs{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.meta .ex{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--seal);margin-top:4px}
+.panel.night .meta .ex{color:var(--seal)}
+
+.story{flex:none;width:min(300px,76vw);display:flex;flex-direction:column;gap:12px}
+.story p{margin:0}
+.zh-p,.pre,.znote{font-family:var(--zh);font-size:14.5px;line-height:1.9}
+.pre{opacity:.8;border-left:2px solid var(--seal);padding-left:10px}
+.znote{font-size:12.5px;opacity:.7}
+.en-p{font-size:17.5px;line-height:1.42}
+
+.poem{flex:none;margin:0}
+.cols{writing-mode:vertical-rl;display:flex;flex-direction:column;align-items:flex-start;gap:.5em;font-family:var(--brush);font-size:clamp(17px,3.25svh,31px);line-height:1.12}
+.col{white-space:nowrap;cursor:default;letter-spacing:.06em}
+.c{display:inline-block;opacity:.13;filter:blur(.7px);transition:opacity 1s ease var(--d,0ms),filter 1s ease var(--d,0ms),color .25s}
+.on .c{opacity:1;filter:none}
+.sp{display:inline-block;inline-size:.55em}
+.col.hl .c{color:var(--seal)}
+.ptitle{display:flex;flex-direction:column;gap:.35em;font-family:var(--zh);margin-inline-end:.3em}
+.pt-name{font-size:.62em;font-weight:600}
+.pt-sub{font-size:.48em;opacity:.75}
+.pt-date{font-size:.46em;opacity:.6}
+.sig{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:.3em;font-family:var(--zh);font-size:.48em;margin-inline-start:.4em;opacity:.85}
+.sig-seal{background:var(--seal);color:var(--paper);font-family:var(--brush);padding:4px 2px;border-radius:2px;filter:url(#rough);font-size:.95em}
+.jump{all:unset;cursor:pointer;display:inline-block;margin-block-end:.25em}
+.jump .c{color:var(--seal)}
+.jump:hover .c,.jump:focus-visible .c{text-decoration:underline;text-underline-offset:4px}
+.jump:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+
+.trans{flex:none;width:min(340px,78vw);font-size:clamp(14.5px,1.95svh,17.5px);line-height:1.38}
+.tcap{margin:0 0 .7em;font-style:italic;opacity:.75}
+.tyr{font-family:var(--mono);font-style:normal;font-size:.72em;letter-spacing:.06em;margin-left:.3em}
+.trans ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.42em}
+.trans li{cursor:default;transition:color .25s}
+.trans li.hl{color:var(--seal)}
+.tnote{margin:.9em 0 0;font-size:.84em;opacity:.7;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);padding-top:.6em}
+
+.moon{position:absolute;z-index:-1;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;background:var(--moon);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 5%,transparent),0 0 calc(var(--r)*.9) calc(var(--r)*.55) color-mix(in srgb,var(--ink) 8%,transparent),0 0 calc(var(--r)*2.4) calc(var(--r)*1.1) color-mix(in srgb,var(--ink) 5%,transparent)}
+
+/* widgets */
+.fig{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.bignum{font-family:var(--en);font-weight:500;font-size:clamp(60px,11svh,124px);line-height:.9;color:var(--seal);font-variant-numeric:lining-nums tabular-nums}
+.bignum small{font-size:.32em;margin-left:.1em}
+.figcap{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;max-width:200px;line-height:1.5}
+.figcap .zh-only{font-family:var(--zh);text-transform:none;letter-spacing:0;font-size:13px;display:block}
+.dongpo{flex:none;display:flex;flex-direction:row-reverse;align-items:center;gap:22px}
+.dp-zh{writing-mode:vertical-rl;font-family:var(--brush);font-size:clamp(90px,19svh,190px);line-height:1}
+.dp-cap{width:min(220px,60vw);margin:0;font-size:16px;line-height:1.4}
+.dp-cap .zh-only{font-family:var(--zh);font-size:14px;display:block;margin-bottom:6px}
+.lushan{flex:none;width:min(330px,80vw);display:flex;flex-direction:column;gap:10px}
+.lushan svg{width:100%;height:auto;color:var(--ink);display:block}
+.lushan input{width:100%;accent-color:var(--seal)}
+.ls-labels{display:flex;justify-content:space-between;font-size:14px;gap:10px}
+.ls-labels span{display:flex;flex-direction:column}
+.ls-labels b{font-family:var(--brush);font-weight:400;font-size:20px}
+.ls-labels span:last-child{text-align:right}
+.causeway{flex:none;display:flex;flex-direction:row-reverse;align-items:center;gap:24px}
+.causeway svg{width:min(260px,70vw);height:auto;color:var(--ink);display:block}
+.lychee{flex:none;display:flex;flex-direction:row-reverse;align-items:center;gap:22px}
+.lychee svg{width:min(200px,56vw);height:auto;display:block}
+.lychee circle{fill:var(--seal);opacity:.14;transition:opacity .35s ease var(--d,0ms)}
+.lychee.on circle{opacity:.9}
+.crows{position:absolute;top:96px;left:12%;width:min(240px,50vw);z-index:0;color:var(--paper);opacity:.75}
+
+/* prologue / epilogue */
+.prologue{min-width:100vw;justify-content:center}
+.pro-title{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:14px}
+.pro-zh{writing-mode:vertical-rl;font-family:var(--brush);font-weight:400;font-size:clamp(66px,13svh,136px);line-height:1;margin:0;animation:inkin 2.4s ease both}
+@keyframes inkin{from{opacity:.2;filter:blur(3px)}to{opacity:1;filter:none}}
+.pro-lede{flex:none;width:min(300px,76vw);display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:0}
+.pro-en{font-family:var(--en);font-weight:500;font-size:clamp(34px,5svh,52px);line-height:1;margin:0;text-wrap:balance}
+.pro-sub{margin:0;font-size:18px;line-height:1.4}
+.pro-sub-zh{margin:0;font-family:var(--zh);font-size:14.5px;line-height:1.8}
+.hint{flex:none;display:flex;flex-direction:column;gap:6px;width:min(180px,50vw);font-size:15px}
+.hint .zh-only{font-family:var(--zh);font-size:14px}
+.arrow{font-size:34px;color:var(--seal);animation:nudge 2.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
+.epilogue{min-width:120vw;justify-content:flex-end}
+.epi{flex:none;width:min(320px,78vw);display:flex;flex-direction:column;gap:14px}
+.epi p{margin:0}
+.epi .zh-p{font-size:16px}
+.epi .en-p{font-size:21px}
+.epi-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);background:transparent;padding:8px 14px;border-radius:2px;cursor:pointer;font-family:var(--en);font-size:16px}
+.btn:hover{border-color:var(--seal);color:var(--seal)}
+
+/* ---------- HUD ---------- */
+.hud{position:absolute;z-index:6}
+.hud-top{top:0;left:0;right:0;padding-top:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:8px;background:linear-gradient(var(--paper) 62%,transparent);padding-bottom:12px}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.b-zh{font-family:var(--brush);font-size:24px;line-height:1}
+.b-en{font-size:15px;font-style:italic;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrls{display:flex;gap:8px;align-items:center}
+.seg{display:flex;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:2px;overflow:hidden}
+.seg button,.tbtn{background:transparent;border:0;padding:5px 9px;cursor:pointer;font-family:var(--zh);font-size:13px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.tbtn{border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:2px}
+.tbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.snd-hint{font-size:13.5px;opacity:.75;margin-top:6px}
+.tl{grid-column:1/-1;position:relative;height:24px}
+.tl-line{position:absolute;left:0;right:0;top:11px;height:1px;background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.tl-tick{position:absolute;top:4px;width:15px;height:15px;margin-right:-7.5px;padding:0;border:0;background:transparent;cursor:pointer}
+.tl-tick::after{content:"";position:absolute;left:6px;top:3px;width:3px;height:9px;background:var(--ink);opacity:.55}
+.tl-tick.ex::after{background:var(--seal);opacity:1;width:4px;left:5.5px}
+.tl-tick:hover::after{opacity:1}
+.tl-now{position:absolute;top:6px;width:11px;height:11px;margin-right:-5.5px;border-radius:50%;border:1.5px solid var(--seal);background:var(--paper);pointer-events:none}
+.tl-end{position:absolute;top:13px;font-family:var(--mono);font-size:9.5px;opacity:.6}
+.card{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:2px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hud-map{left:max(16px,env(safe-area-inset-left,0px));bottom:14px;padding:6px;width:118px}
+.hud-map svg{display:block;width:100%;height:auto;color:var(--ink)}
+.hud-read{right:max(16px,env(safe-area-inset-right,0px));bottom:14px;padding:9px 11px;width:196px;font-family:var(--mono);font-size:10.5px}
+.r-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);padding-bottom:5px;margin-bottom:5px}
+.r-top b{font-family:var(--en);font-weight:500;font-size:32px;line-height:1;font-variant-numeric:lining-nums tabular-nums;color:var(--seal)}
+.r-top span{font-family:var(--zh);font-size:11.5px;opacity:.8;text-align:right}
+.hud-read dl{margin:0;display:flex;flex-direction:column;gap:2px}
+.hud-read dl div{display:flex;justify-content:space-between;gap:8px}
+.hud-read dt{opacity:.62;white-space:nowrap}
+.hud-read dt i{font-style:normal;font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+.hud-read dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#rPlace{font-family:var(--zh);font-size:12px}
+
+/* ---------- colophon ---------- */
+#colophon{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:96px 120px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.co{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.co h2{font-family:var(--brush);font-weight:400;font-size:56px;margin:0;line-height:1}
+.co h2 span{font-family:var(--en);font-size:26px;font-style:italic;margin-left:14px;opacity:.75}
+.co h3{font-family:var(--en);font-weight:600;font-size:21px;margin:0 0 6px}
+.co p{margin:0;font-size:18.5px;line-height:1.5;max-width:65ch}
+.co .zh-p{font-size:15px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px 34px}
+.notes > div{min-width:0}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15.5px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:400;opacity:.7}
+td.y,td.a{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.p{font-family:var(--zh);font-size:14px;white-space:nowrap}
+td .zh-only{font-family:var(--zh);font-size:13px;display:block;opacity:.75}
+tr.ex td.p{color:var(--seal)}
+.foot{font-family:var(--mono);font-size:11px;letter-spacing:.08em;opacity:.6;text-transform:uppercase}
+
+[data-lang="zh"] .en-only{display:none!important}
+[data-lang="en"] .zh-only{display:none!important}
+
+@media (max-width:560px){
+  .b-en{display:none}
+  .hud-map{width:88px;padding:4px}
+  .hud-read{width:164px;font-size:9.5px;padding:7px 9px}
+  .r-top b{font-size:26px}
+  .row-coord{display:none!important}
+  .en-p{font-size:16.5px}
+  .tl-end{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .c,.seal,.lychee circle,.pro-zh{transition:none;animation:none}
+  .arrow{animation:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
+</svg>
+
+<section id="scroller" aria-label="Handscroll of Su Shi's life">
+  <div id="stage">
+    <svg id="far" class="layer" aria-hidden="true"></svg>
+    <svg id="mid" class="layer" aria-hidden="true"></svg>
+    <div id="track"></div>
+    <div id="glow" aria-hidden="true"></div>
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <svg id="boat" viewBox="0 0 66 36" aria-hidden="true">
+      <path d="M2 19 Q12 29 34 29 Q55 29 64 18 Q50 23 33 23 Q15 23 2 19Z" fill="currentColor"/>
+      <path d="M20 22 Q30 8 42 21" fill="currentColor" fill-opacity=".38" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="51" cy="15.5" r="2.1" fill="currentColor"/>
+      <path d="M46.5 14.6 L51 10.2 L55.5 14.6Z" fill="currentColor"/>
+      <path d="M49 18 Q51 21 53 22" stroke="currentColor" stroke-width="2" fill="none"/>
+      <path d="M8 33 Q22 31 36 33 T60 32" stroke="currentColor" stroke-opacity=".3" stroke-width=".8" fill="none"/>
+    </svg>
+
+    <header class="hud hud-top">
+      <div class="brand"><span class="b-zh">不系之舟</span><span class="b-en">An Untethered Boat · Su Shi, 1037–1101</span></div>
+      <div class="ctrls">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" id="lang-both" data-lang="both" aria-pressed="true">双</button>
+          <button type="button" id="lang-zh" data-lang="zh" aria-pressed="false">中</button>
+          <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="tbtn" id="soundBtn" aria-pressed="false" aria-label="Sound on or off" title="Sound">听</button>
+        <button type="button" class="tbtn" id="themeBtn" aria-label="Switch between day and night">夜</button>
+      </div>
+      <nav class="tl" id="tl" aria-label="Jump to a year">
+        <div class="tl-line"></div>
+        <span class="tl-end" style="right:0">1037</span><span class="tl-end" style="left:0">1101</span>
+        <div class="tl-now" id="tlNow" style="right:0"></div>
+      </nav>
+    </header>
+
+    <div class="hud hud-map card" aria-hidden="true"><svg id="map" viewBox="0 0 120 120"></svg></div>
+    <div class="hud hud-read card">
+      <div class="r-top"><b id="rYear">引首</b><span id="rEra">卷首</span></div>
+      <dl>
+        <div><dt>地 <i>place</i></dt><dd id="rPlace">—</dd></div>
+        <div><dt>岁 <i>age</i></dt><dd id="rAge">—</dd></div>
+        <div class="row-coord"><dt>坐标 <i>lat lon</i></dt><dd id="rCoord">—</dd></div>
+        <div><dt>距眉山 <i>from home</i></dt><dd id="rKm">—</dd></div>
+        <div><dt>离家 <i>away</i></dt><dd id="rAway">—</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="colophon" aria-labelledby="coTitle">
+  <div class="co">
+    <h2 id="coTitle">跋<span>Colophon</span></h2>
+    <div class="notes">
+      <div><h3>How to read it</h3><p>Chinese handscrolls open from right to left, an arm's length at a time. Scrolling down unrolls this one. The river is one line from his birthplace to his death. It widens as it goes, the way the Min joins the Yangtze and the Yangtze reaches the sea.</p></div>
+      <div><h3>The moons</h3><p>None of the moons are drawn. Painters call the method 烘云托月, "wash the clouds to hold up the moon": the sky around it is shaded and the moon is left as bare paper.</p></div>
+      <div><h3>The seals</h3><p>Poems before 1082 carry the seal 子瞻, Zizhan, his courtesy name. From Huangzhou on they carry 东坡, Dongpo, the name he took from the slope he farmed.</p></div>
+      <div><h3>Ages and dates</h3><p>Ages are counted the Western way; Chinese sources usually add one (虚岁). Dates follow the reign eras he wrote in, with Western years beside them.</p></div>
+      <div><h3>The corner readout</h3><p>Kilometres are straight-line distances from Meishan, from modern coordinates. His real routes, mostly by river and road, were far longer. He left home in 1068 and never went back.</p></div>
+      <div><h3>The sound</h3><p>Nothing is recorded; every sound is made live in your browser. The plucked notes come from the seven open strings of the guqin in its standard tuning, C D F G A c d, and each one slides into pitch and wavers the way a qin player's left hand makes it. Each column of a poem gets one note as its ink appears. Under them run the river, the rain on the road to Sand Lake, the sea off Hainan, a low drone in the jail, and a temple bell at Jinshan.</p></div>
+      <div><h3>Translations</h3><p>The English versions were written for this page. They follow the Chinese line by line; hover or tap a line to see its partner.</p></div>
+    </div>
+    <div>
+      <h3>Chronology 年表</h3>
+      <div class="tablewrap"><table id="chron"><thead><tr><th>Year</th><th>Age</th><th>Place</th><th>Event</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <p class="zh-p zh-only">心似已灰之木，身如不系之舟。问汝平生功业，黄州惠州儋州。</p>
+    <div><button type="button" class="btn" id="toStart">↺ 回到卷首 · Back to the start</button></div>
+    <p class="foot">苏轼 Su Shi · 1037–1101 · 不系之舟</p>
+  </div>
+</section>
+
+<script>
+(()=>{
+const K = 1.35; // horizontal px per vertical scroll px
+const root = document.documentElement;
+const $ = s => document.querySelector(s);
+const stage=$('#stage'), track=$('#track'), scroller=$('#scroller');
+const farEl=$('#far'), midEl=$('#mid'), boat=$('#boat'), glow=$('#glow'), rain=$('#rain');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- content ---------------- */
+const S = [
+{id:'prologue',kind:'prologue'},
+{id:'meishan',zh:'眉山',py:'Méishān',en:'Meishan, Sichuan',era:'景祐三年',yrs:'1037',age:'0',year:1037,lat:30.05,lon:103.83,far:.8,near:.55,
+ story:{en:'Born on 8 January 1037 in Meishan, beside the Min River. In his day the Min was thought to be the source of the Yangtze. His father Su Xun and his younger brother Su Zhe, born 1039, also became famous writers. People still call them the Three Sus.',
+        zh:'1037年1月8日生于眉山，岷江边。那时人们以为岷江就是长江的源头。父亲苏洵、弟弟苏辙（1039年生）后来都以文章名世，合称“三苏”。'},
+ poem:{tzh:'游金山寺（节）',era:'熙宁四年',ten:'From “Visiting Jinshan Temple”',year:'1071',seal:'子瞻',
+  cols:['我家江水初发源','宦游直送江入海'],
+  en:['My home is where the river first begins.','Office and wandering carried me with it, all the way to the sea.'],
+  note:{en:'He wrote this at 34, at Jinshan near the river’s mouth. Remember the place. He comes back to it at the end.',zh:'这是他三十四岁在长江下游的金山写的。记住这个地方，他最后还会回来。'}}},
+{id:'kaifeng',zh:'汴京',py:'Biànjīng',en:'Kaifeng, the capital',era:'嘉祐二年',yrs:'1057',age:'20',year:1057,lat:34.80,lon:114.31,far:.15,near:.15,
+ story:{en:'At 20 he sat the imperial exam in the capital and passed, along with his brother. The chief examiner was Ouyang Xiu, the leading writer of the age. After reading Su Shi he wrote to a friend that he ought to step aside. Weeks later the brothers’ mother died, and they went home to mourn.',
+        zh:'二十岁，与弟弟同榜进士及第。主考官欧阳修是当时的文坛领袖，读罢他的文章，写信给梅尧臣说自己应当“避路”。不久母亲病逝，兄弟回乡守丧。'},
+ poem:{tzh:'欧阳修《与梅圣俞书》',era:'嘉祐二年',ten:'Ouyang Xiu, letter to Mei Yaochen',year:'1057',by:'欧阳修',
+  cols:['老夫当避路','放他出一头地'],
+  en:['This old man ought to get out of the way','and let him rise a head above the rest.']}},
+{id:'mianchi',zh:'渑池',py:'Miǎnchí',en:'Mianchi, on the road west',era:'嘉祐六年',yrs:'1061',age:'24',year:1061,lat:34.77,lon:111.76,far:.5,near:.4,
+ story:{en:'On his way to his first post at Fengxiang he parted from Su Zhe for the first time. Years before, the brothers had stayed at a temple in Mianchi and written a poem on its wall. Su Zhe sent a poem remembering it. This was the answer.',
+        zh:'赴凤翔任签判，兄弟第一次分别。当年二人曾借宿渑池僧舍，在壁上题诗。苏辙寄诗怀旧，他写了这首作答。'},
+ poem:{tzh:'和子由渑池怀旧',era:'嘉祐六年',ten:'Answering Ziyou, remembering Mianchi',year:'1061',seal:'子瞻',
+  cols:['人生到处知何似　应似飞鸿踏雪泥','泥上偶然留指爪　鸿飞那复计东西','老僧已死成新塔　坏壁无由见旧题','往日崎岖还记否　路长人困蹇驴嘶'],
+  en:['What is a life of going everywhere like? Like a wild goose landing on snow and mud.','By chance it leaves claw-prints in the mud. Then it flies off, and who can say if east or west.','The old monk has died and become a new stupa. On the broken wall there is no trace of our poem.','Do you still remember that rough road? The way was long, we were worn out, the lame donkey brayed.'],
+  note:{en:'Ziyou is Su Zhe’s courtesy name.',zh:'子由，苏辙的字。'}}},
+{id:'hangzhou',zh:'杭州',py:'Hángzhōu',en:'Hangzhou, West Lake',era:'熙宁四年至七年',yrs:'1071–1074',age:'34–37',year:1073,lat:30.25,lon:120.15,far:.35,near:.1,
+ story:{en:'He argued against Wang Anshi’s New Policies and asked to serve away from the capital. As vice-prefect of Hangzhou he drank on West Lake one day while bright sun turned to rain, and wrote what became the lake’s best-known poem.',
+        zh:'他反对王安石变法，自请出京，任杭州通判。一日在西湖上饮酒，先晴后雨，写下了西湖最有名的一首诗。'},
+ poem:{tzh:'饮湖上初晴后雨（其二）',era:'熙宁六年',ten:'Drinking on the lake: sun, then rain',year:'1073',seal:'子瞻',
+  cols:['水光潋滟晴方好','山色空蒙雨亦奇','欲把西湖比西子','淡妆浓抹总相宜'],
+  en:['Water shimmering, brimming: lovely in the sun.','Hills dim and hazy: strange and fine in the rain.','If I compare West Lake to Xi Shi, the famous beauty,','light powder or heavy paint, it always suits her.']}},
+{id:'mizhou',zh:'密州',py:'Mìzhōu',en:'Mizhou, Shandong',era:'熙宁八年 乙卯',yrs:'1075',age:'38',year:1075,lat:35.99,lon:119.41,far:.4,near:.3,moon:{r:30,top:'20%',left:'8%'},
+ story:{en:'His first wife, Wang Fu, died in 1065 at 26. Ten years later, on the night of the 20th of the first month, he dreamed he was home and she was at the little window doing her hair. It is often called the first ci poem written to mourn a wife.',
+        zh:'原配王弗1065年病逝，年仅二十六岁（虚岁二十七）。十年后的正月二十日夜，他梦见回到家乡，她正在小窗前梳妆。这常被称作第一首悼亡词。'},
+ poem:{tzh:'江城子',tsub:'乙卯正月二十日夜记梦',era:'熙宁八年',ten:'To the tune “River Town”: a dream on the night of the 20th, first month',year:'1075',seal:'子瞻',
+  cols:['十年生死两茫茫','不思量　自难忘','千里孤坟　无处话凄凉','纵使相逢应不识','尘满面　鬓如霜','夜来幽梦忽还乡','小轩窗　正梳妆','相顾无言　惟有泪千行','料得年年肠断处','明月夜　短松冈'],
+  en:['Ten years, the living and the dead, both lost in the blur.','I don’t try to think of you. I can’t forget.','Your lone grave is a thousand li away. There is nowhere to tell how cold it is.','Even if we met, you would not know me,','dust all over my face, my temples white as frost.','Last night in a deep dream I was suddenly home:','at the little window, you were doing your hair.','We looked at each other and said nothing. Only tears, a thousand lines of them.','I know the place that breaks my heart each year:','the moonlit night, the low hill of young pines.']}},
+{id:'mizhou2',zh:'密州',py:'Mìzhōu',en:'Mizhou, Mid-Autumn',era:'熙宁九年 丙辰中秋',yrs:'1076',age:'39',year:1076,lat:35.99,lon:119.41,far:.4,near:.3,moon:{r:84,top:'14%',left:'34%'},
+ pre:'丙辰中秋，欢饮达旦，大醉，作此篇，兼怀子由。',
+ story:{en:'His own preface: “Mid-Autumn, the year Bingchen. Drank happily until dawn, very drunk. Wrote this, thinking also of Ziyou.” He had not seen his brother in years. Almost every Chinese reader can recite the last two lines.',
+        zh:'这是他的自序。兄弟已多年未见。最后两句，几乎每个中国人都会背。'},
+ poem:{tzh:'水调歌头',tsub:'丙辰中秋',era:'熙宁九年',ten:'To the tune “Prelude to the Water Melody”',year:'1076',seal:'子瞻',
+  cols:['明月几时有　把酒问青天','不知天上宫阙　今夕是何年','我欲乘风归去','又恐琼楼玉宇　高处不胜寒','起舞弄清影　何似在人间','转朱阁　低绮户　照无眠','不应有恨　何事长向别时圆','人有悲欢离合','月有阴晴圆缺　此事古难全','但愿人长久　千里共婵娟'],
+  en:['Bright moon, when did you first appear? I raise my cup and ask the blue sky.','I don’t know, in the palaces of heaven, what year it is tonight.','I would ride the wind and go home up there,','but I fear those towers of jade: too cold, so high.','I rise and dance with my clear shadow. How could heaven compare with being here among people?','It turns past red pavilions, stoops into silk-hung doors, shines on the sleepless.','It should hold no grudge. So why is it always full when we are apart?','People have sorrow and joy, parting and meeting;','the moon has dark and bright, full and waning. Since ancient times this was never whole.','I only wish us long lives, to share her beauty a thousand li apart.']}},
+{id:'wutai',zh:'乌台',py:'Wūtái',en:'Crow Terrace, the Censorate jail',era:'元丰二年',yrs:'1079',age:'42',year:1079,lat:34.80,lon:114.31,far:.1,near:.12,night:true,
+ story:{en:'Censors searched his published poems for slander against the court. He was arrested at his post in Huzhou and jailed in the Censorate, called the Crow Terrace for the crows that nested in its cypresses. Sure he would be executed, he wrote two farewell poems to his brother.',
+        zh:'御史从他刊行的诗文里搜寻“讪谤朝廷”的句子。他在湖州任上被捕，押入御史台狱。台中柏树上多乌鸦，故称“乌台”。自料必死，他写诗诀别子由。'},
+ poem:{tzh:'狱中寄子由（节）',era:'元丰二年',ten:'From prison, to Ziyou',year:'1079',seal:'子瞻',
+  cols:['是处青山可埋骨','他年夜雨独伤神','与君世世为兄弟','更结来生未了因'],
+  en:['Any green hill will do to bury my bones.','But in years to come, on rainy nights, you will grieve alone.','Let you and me be brothers in every life,','and tie again, in the next one, what this one left undone.'],
+  note:{en:'Night rain: as young men the brothers promised to retire together one day and lie in facing beds, listening to the rain.',zh:'夜雨：兄弟年轻时曾约定，将来一同退隐，“夜雨对床”。'}},
+ fig:{num:'≈130',zh:'天，关押在御史台狱',en:'days in the Censorate jail, 18th of the 8th month to 28th of the 12th'}},
+{id:'huangzhou',zh:'黄州',py:'Huángzhōu',en:'Huangzhou, on the Yangtze',era:'元丰三年至七年',yrs:'1080–1084',age:'43–47',year:1080,lat:30.45,lon:114.87,far:.45,near:.35,exile:1,
+ story:{en:'He was released at the end of the lunar year and sent to Huangzhou with an empty title, barred from signing any official papers. He had little money. A friend got him the use of some abandoned army land on a slope east of town. He farmed it and named himself after it.',
+        zh:'元丰二年岁末出狱，贬为黄州团练副使，“不得签书公事”。生活拮据，友人马正卿替他申请到城东一块废弃的营地。他在坡上躬耕，以地为号。'},
+ dongpo:true},
+{id:'dingfengbo',zh:'沙湖道中',seal:'黄州',py:'Shāhú',en:'The road to Sand Lake',era:'元丰五年',yrs:'1082',age:'45',year:1082,lat:30.45,lon:114.87,far:.5,near:.4,rain:true,
+ pre:'三月七日，沙湖道中遇雨。雨具先去，同行皆狼狈，余独不觉。已而遂晴，故作此词。',
+ story:{en:'His preface: on the 7th of the 3rd month, on the road to Sand Lake, rain came. The servants had gone ahead with the rain gear. Everyone else was miserable; he says he didn’t notice. Soon it cleared, and he wrote this.',
+        zh:'这是他的自序。'},
+ poem:{tzh:'定风波',era:'元丰五年',ten:'To the tune “Calming the Wind and Waves”',year:'1082',seal:'东坡',
+  cols:['莫听穿林打叶声','何妨吟啸且徐行','竹杖芒鞋轻胜马　谁怕','一蓑烟雨任平生','料峭春风吹酒醒　微冷','山头斜照却相迎','回首向来萧瑟处','归去　也无风雨也无晴'],
+  en:['Don’t listen to the rain tearing through the woods and beating on the leaves.','Why not chant and whistle, and keep walking slowly?','Bamboo staff and straw sandals, lighter than a horse. Who’s afraid?','One straw cape in the misty rain: let my whole life go like this.','A sharp spring wind blows me sober. A little cold.','On the hilltop, the slanting sun comes out to meet me.','I look back at the place where it was bleak.','Going home: no wind and rain, and no clear sky either.']}},
+{id:'chibi',zh:'赤壁',seal:'黄州',py:'Chìbì',en:'Red Cliff, outside Huangzhou',era:'元丰五年',yrs:'1082',age:'45',year:1082.4,lat:30.47,lon:114.86,far:.65,near:.5,moon:{r:30,top:'16%',left:'6%'},
+ story:{en:'Below a red cliff outside Huangzhou he imagined the battle of Red Cliff, fought in 208. This was probably not the real site, and the poem hedges with “people say”. He pictured the young general Zhou Yu, then himself, grey too early. The same year he wrote both Red Cliff rhapsodies.',
+        zh:'黄州城外有赤鼻矶。他在这里怀想公元208年的赤壁之战。这里多半不是古战场，词里也只说“人道是”。他想起年轻的周瑜，又看见早生华发的自己。同一年，他还写了前后《赤壁赋》。'},
+ poem:{tzh:'念奴娇',tsub:'赤壁怀古（节）',era:'元丰五年',ten:'To the tune “Niannu’s Charms”: remembering the past at Red Cliff (excerpt)',year:'1082',seal:'东坡',
+  cols:['大江东去','浪淘尽　千古风流人物','故垒西边　人道是','三国周郎赤壁','︙','故国神游','多情应笑我　早生华发','人生如梦','一尊还酹江月'],
+  en:['The great river flows east.','Its waves have washed away the heroes of a thousand ages.','West of the old ramparts, people say,','is the Red Cliff of young Zhou, in the Three Kingdoms.','…','My mind wanders through that old country.','Anyone tender-hearted would laugh at me: grey hair so soon.','A life is like a dream.','I pour one cup out to the river and the moon.']}},
+{id:'chengtian',zh:'承天寺',seal:'黄州',py:'Chéngtiān Sì',en:'Chengtian Temple, Huangzhou',era:'元丰六年',yrs:'1083',age:'46',year:1083,lat:30.45,lon:114.87,far:.3,near:.2,moon:{r:46,top:'15%',left:'30%'},
+ story:{en:'The 12th night of the 10th month. He was undressing for bed when moonlight came in the door. With no one to share it, he walked to Chengtian Temple to find his friend Zhang Huaimin, who was also awake. The whole piece is 85 characters.',
+        zh:'元丰六年十月十二日夜，正要睡下，月色照进门来。想到无人同乐，他便去承天寺找张怀民。怀民也还没睡。全文只有八十五个字。'},
+ poem:{tzh:'记承天寺夜游（节）',era:'元丰六年',ten:'A night walk at Chengtian Temple (excerpt)',year:'1083',seal:'东坡',
+  cols:['庭下如积水空明','水中藻荇交横','盖竹柏影也','何夜无月','何处无竹柏','但少闲人如吾两人者耳'],
+  en:['The courtyard was like a pool of still, clear water,','with water-weeds crossing in it:','the shadows of bamboo and cypress.','What night has no moon?','Where are there no bamboo and cypress?','Only idle men like the two of us are rare.']}},
+{id:'lushan',zh:'庐山',py:'Lúshān',en:'Mount Lu',era:'元丰七年',yrs:'1084',age:'47',year:1084,lat:29.56,lon:115.98,far:1,near:.6,
+ story:{en:'In 1084 he was finally moved to a post nearer the capital. Leaving Huangzhou, he climbed Mount Lu and wrote four lines on the wall of Xilin Temple about why we can’t see what we are standing in.',
+        zh:'1084年，他终于量移汝州。离开黄州途经庐山，在西林寺壁上题了这四句。'},
+ poem:{tzh:'题西林壁',era:'元丰七年',ten:'Written on the wall of Xilin Temple',year:'1084',seal:'东坡',
+  cols:['横看成岭侧成峰','远近高低各不同','不识庐山真面目','只缘身在此山中'],
+  en:['Seen across, a ridge; seen end-on, a peak.','Near, far, high, low: each view is different.','I can’t know the true face of Mount Lu','only because I am standing inside it.']},
+ lushan:true},
+{id:'hangzhou2',zh:'杭州',py:'Hángzhōu',en:'Hangzhou, again',era:'元祐四年至六年',yrs:'1089–1091',age:'52–54',year:1090,lat:30.25,lon:120.15,far:.35,near:.1,
+ story:{en:'When the court changed hands in 1085 he was called back and rose to Hanlin academician. He soon clashed with the new side too, and asked to leave. As governor of Hangzhou he found West Lake choking with weeds. He had it dredged and built the mud into a causeway with six bridges. People still walk it.',
+        zh:'1085年朝局翻转，他被召回京，官至翰林学士。可他与新掌权的一方也意见不合，再次请求外放。任杭州知州时，西湖葑草淤塞。他疏浚湖泥，筑成一道有六座桥的长堤。今天人们仍走在苏堤上。'},
+ causeway:true},
+{id:'huizhou',zh:'惠州',py:'Huìzhōu',en:'Huizhou, south of the mountains',era:'绍圣元年至四年',yrs:'1094–1097',age:'57–60',year:1094,lat:23.11,lon:114.41,far:.55,near:.4,exile:2,
+ story:{en:'In 1094 the politics turned again. At 57 he was exiled across the Nanling mountains to Lingnan, a region northerners feared for its fevers. He wrote that he would happily stay forever, for the lychees. Wang Chaoyun, who had been with him for more than twenty years, died there in 1096, aged 34.',
+        zh:'1094年政局再变。五十七岁，他被贬过南岭，到北方人谈之色变的岭南。他却说，为了荔枝，愿意长作岭南人。陪伴他二十多年的王朝云，1096年病逝于惠州，年仅三十四岁。'},
+ poem:{tzh:'惠州一绝',tsub:'食荔枝',era:'绍圣三年',ten:'A quatrain from Huizhou: eating lychees',year:'1096',seal:'东坡',
+  cols:['罗浮山下四时春','卢橘杨梅次第新','日啖荔枝三百颗','不辞长作岭南人'],
+  en:['Below Mount Luofu it is spring in every season.','Loquats, then bayberries, each fresh in its turn.','Three hundred lychees a day,','and I wouldn’t mind staying a southerner for good.']},
+ lychee:true},
+{id:'danzhou',zh:'儋州',py:'Dānzhōu',en:'Danzhou, Hainan Island',era:'绍圣四年至元符三年',yrs:'1097–1100',age:'60–63',year:1097,lat:19.52,lon:109.58,far:.12,near:0,sea:1,exile:3,moon:{r:38,top:'16%',left:'10%'},
+ story:{en:'At 60 he was sent to the farthest edge of the empire: Danzhou, across the strait on Hainan. He took only his youngest son, Su Guo, and said goodbye to the family as if for death. Turned out of official lodging, he built a thatched hut and taught local students. In 1100 a pardon came. He crossed back at night.',
+        zh:'六十岁，他被贬到帝国最远的边缘：海南儋州。只带幼子苏过渡海，与家人作死别。被逐出官舍后，他结茅而居，为当地学子讲学。1100年遇赦北归，夜渡琼州海峡。'},
+ poem:{tzh:'六月二十日夜渡海',era:'元符三年',ten:'Crossing the sea on the night of the 20th, sixth month',year:'1100',seal:'东坡',
+  cols:['参横斗转欲三更','苦雨终风也解晴','云散月明谁点缀','天容海色本澄清','空余鲁叟乘桴意','粗识轩辕奏乐声','九死南荒吾不恨','兹游奇绝冠平生'],
+  en:['Orion is low, the Dipper has turned; it is nearly the third watch.','Even bitter rain and endless wind know how to clear.','Clouds part, the moon is bright. Who needs to decorate it?','The face of the sky and the colour of the sea were clear all along.','All that is left is Confucius’s old wish to drift out to sea on a raft.','I have caught a little of the music the Yellow Emperor played.','Nine deaths in the southern wilds, and I don’t regret it.','This journey was the most wondrous of my life.']}},
+{id:'changzhou',zh:'常州',py:'Chángzhōu',en:'Jinshan, then Changzhou',era:'建中靖国元年',yrs:'1101',age:'64',year:1101,lat:31.81,lon:119.97,far:.3,near:.2,final:true,
+ story:{en:'Heading north in 1101, he stopped at Jinshan Temple, where a portrait of him hung. It was the same Jinshan where, thirty years earlier, he had written that his home was where the river begins. He wrote four lines on the portrait. That summer he died in Changzhou, on 24 August 1101.',
+        zh:'1101年北归，途经镇江金山寺，寺中挂着他的画像。三十年前，他正是在这里写下“我家江水初发源”。他在画像上题了四句。同年七月二十八日，病逝于常州。'},
+ poem:{tzh:'自题金山画像',era:'建中靖国元年',ten:'On my portrait at Jinshan',year:'1101',seal:'东坡',
+  cols:['心似已灰之木','身如不系之舟','问汝平生功业','黄州惠州儋州'],
+  en:['My heart is like wood already burned to ash.','My body is like a boat that no one has tied.','If you ask what I achieved in my whole life:','Huangzhou. Huizhou. Danzhou.']}},
+{id:'epilogue',kind:'epilogue'}
+];
+const byId = Object.fromEntries(S.map(s=>[s.id,s]));
+
+const CHRON = [
+['1037','0','眉山','Born, 8 January.','生于眉山。'],
+['1057','20','汴京','Passes the jinshi exam with Su Zhe; their mother dies.','兄弟同榜进士；母亲病逝。'],
+['1061','24','凤翔','First post, at Fengxiang.','签书凤翔府判官。'],
+['1065','28','汴京','Wang Fu dies.','王弗病逝。'],
+['1066','29','眉山','Father dies; the brothers take his coffin home by river.','父亲病逝，兄弟扶柩还乡。'],
+['1068','31','眉山','Leaves home for the last time.','最后一次离开家乡。'],
+['1071','34','杭州','Vice-prefect of Hangzhou, after opposing the New Policies.','反对新法，出任杭州通判。'],
+['1074','37','密州','Prefect of Mizhou.','知密州。'],
+['1077','40','徐州','Prefect of Xuzhou; holds the city against a Yellow River flood.','知徐州，率众抗洪。'],
+['1079','42','湖州 → 乌台','Arrested; about 130 days in the Censorate jail.','乌台诗案，入狱约一百三十天。'],
+['1080','43','黄州','Exile begins; farms the East Slope.','贬黄州，躬耕东坡。',1],
+['1082','45','黄州','Calming the Wind and Waves; Red Cliff poems; the Cold Food calligraphy.','《定风波》《念奴娇·赤壁怀古》、前后《赤壁赋》、《寒食帖》。',1],
+['1084','47','庐山','Leaves Huangzhou; writes on the wall of Xilin Temple.','离黄州，题西林壁。'],
+['1086','49','汴京','Recalled; Hanlin academician.','召回，任翰林学士。'],
+['1090','53','杭州','Governor; builds the Su Causeway.','知杭州，筑苏堤。'],
+['1094','57','惠州','Exiled south of the Nanling mountains.','贬惠州。',1],
+['1096','59','惠州','Wang Chaoyun dies.','王朝云病逝。',1],
+['1097','60','儋州','Exiled to Hainan.','贬儋州。',1],
+['1100','63','琼州海峡','Pardoned; crosses the strait north at night.','遇赦北归，夜渡海。'],
+['1101','64','常州','Dies, 24 August.','卒于常州。']
+];
+
+/* ---------------- render ---------------- */
+const NUM=['','一','二','三'], ORD=['','First','Second','Third'];
+function ch(str, ci, k0=0){
+  let out='', k=k0;
+  for(const c of str){
+    out += c==='　' ? '<span class="sp"></span>' : `<span class="c" style="--d:${ci*170+k*46}ms">${c}</span>`;
+    k++;
+  }
+  return out;
+}
+function colsHTML(st,p){
+  return p.cols.map((c,i)=>{
+    let inner;
+    if(st.final && i===3){
+      const ids=['huangzhou','huizhou','danzhou'], names=['Huangzhou','Huizhou','Danzhou'];
+      inner = ['黄州','惠州','儋州'].map((n,j)=>`<button type="button" class="jump" data-to="${ids[j]}" aria-label="Go to ${names[j]}">${ch(n,i,j*2)}</button>`).join('');
+    } else inner = ch(c,i);
+    return `<div class="col" data-l="${i}">${inner}</div>`;
+  }).join('');
+}
+function poemHTML(st,p,on=''){
+  return `<figure class="poem ${on}" data-reveal data-pid="${st.id}">
+    <div class="cols" lang="zh">
+      <div class="ptitle"><span class="pt-name">${p.tzh}</span>${p.tsub?`<span class="pt-sub">${p.tsub}</span>`:''}<span class="pt-date">${p.era}</span></div>
+      ${colsHTML(st,p)}
+      <div class="sig"><span>${p.by||'苏轼'}</span>${p.seal?`<span class="sig-seal">${p.seal}</span>`:''}</div>
+    </div>
+  </figure>
+  <div class="trans en-only ${on}" data-reveal data-pid="${st.id}">
+    <p class="tcap">${p.ten}<span class="tyr">${p.year}</span></p>
+    <ol>${p.en.map((l,i)=>`<li data-l="${i}">${l}</li>`).join('')}</ol>
+    ${p.note?`<p class="tnote">${p.note.en}</p>`:''}
+  </div>`;
+}
+function lushanPath(v){
+  const pts=[];
+  for(let i=0;i<=80;i++){
+    const x=i*4, env=Math.pow(Math.sin(Math.PI*i/80),.55);
+    const ridge = 158 - env*(40 + 18*Math.sin(i*.21+.6) + 12*Math.sin(i*.47+2) + 6*noise(i*.4+5));
+    const g=(x-160)/34;
+    const peak = 158 - (140*Math.exp(-g*g) + 10*Math.exp(-Math.pow((x-205)/22,2)) + 4*noise(i*.6+9))*Math.min(1,env*1.6);
+    pts.push(`${x} ${(ridge*(1-v)+peak*v).toFixed(1)}`);
+  }
+  return `M0 170 L${pts.join(' L')} L320 170Z`;
+}
+function causewaySVG(){
+  // West Lake, schematic; causeway on the west side, running south to north
+  const P=[[78,214],[68,150],[80,84],[92,26]];
+  const bez=t=>{const u=1-t;return[0,1].map(k=>u*u*u*P[0][k]+3*u*u*t*P[1][k]+3*u*t*t*P[2][k]+t*t*t*P[3][k])};
+  const names=['映波','锁澜','望山','压堤','东浦','跨虹'];
+  let br='';
+  names.forEach((n,i)=>{const t=.09+i*.165,[x,y]=bez(t);br+=`<path d="M${(x-5).toFixed(1)} ${y.toFixed(1)} q5 -6 10 0" fill="none" stroke="var(--seal)" stroke-width="1.6"/><text x="${(x-10).toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="currentColor" font-family="Noto Serif SC,serif">${n}</text>`;});
+  return `<svg viewBox="0 0 290 236" role="img" aria-label="Schematic of West Lake with the Su Causeway and its six bridges">
+    <path d="M60 30 Q130 6 210 22 Q262 52 258 120 Q254 186 206 214 Q140 232 82 218 Q44 196 50 130 Q40 70 60 30Z" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".5" stroke-width="1"/>
+    <path d="M${P[0]} C${P[1]} ${P[2]} ${P[3]}" fill="none" stroke="var(--seal)" stroke-width="2.6" stroke-linecap="round"/>
+    ${br}
+    <g fill="currentColor"><circle cx="176" cy="160" r="2.2"/><circle cx="188" cy="168" r="2.2"/><circle cx="178" cy="174" r="2.2"/></g>
+    <text x="196" y="160" font-size="9.5" fill="currentColor" font-family="Noto Serif SC,serif">三潭</text>
+    <text x="196" y="172" font-size="8" fill="currentColor" opacity=".7" font-family="IBM Plex Mono,monospace">3 STONE MARKERS</text>
+    <text x="268" y="112" font-size="9.5" fill="currentColor" font-family="Noto Serif SC,serif" opacity=".75">城</text>
+    <text x="268" y="124" font-size="8" fill="currentColor" font-family="IBM Plex Mono,monospace" opacity=".6">CITY</text>
+    <path d="M24 40 L24 18 M19 24 L24 18 L29 24" stroke="currentColor" fill="none" stroke-width="1"/><text x="20" y="52" font-size="8" fill="currentColor" font-family="IBM Plex Mono,monospace">N</text>
+  </svg>`;
+}
+function lycheeSVG(){
+  let c='';
+  for(let i=0;i<300;i++){const col=i%20,row=Math.floor(i/20);c+=`<circle cx="${5+col*9.5}" cy="${5+row*9.5}" r="3.2" style="--d:${i*5}ms"/>`;}
+  return `<svg viewBox="0 0 196 148" role="img" aria-label="Three hundred dots, one per lychee">${c}</svg>`;
+}
+function panelHTML(st){
+  if(st.kind==='prologue'){
+    const p=byId.changzhou.poem;
+    return `<article class="panel prologue" data-id="prologue">
+      <div class="pro-title"><h1 class="pro-zh" lang="zh">不系之舟</h1><div class="seal" aria-hidden="true"><span>东坡</span></div></div>
+      <div class="pro-lede">
+        <p class="eyebrow">引首 · Frontispiece</p>
+        <h2 class="pro-en">An Untethered Boat</h2>
+        <p class="pro-sub en-only">The life of Su Shi, also called Su Dongpo, 1037–1101, unrolled as a handscroll.</p>
+        <p class="pro-sub-zh zh-only">苏轼，号东坡居士，1037–1101。一生，展为一卷。</p>
+      </div>
+      ${poemHTML({id:'pro',final:true},p,'on')}
+      <div class="hint">
+        <p class="en-only" style="margin:0">In the last year of his life he wrote on his own portrait, and summed up his life’s work with three names. All three are places he was exiled to.</p>
+        <p class="zh-only" style="margin:0">临终那年，他在自己的画像上题诗。一生功业，只写了三个地名，都是他被贬的地方。</p>
+        <span class="arrow" aria-hidden="true">←</span>
+        <span class="zh-only">向下滚动，展开长卷</span>
+        <span class="en-only"><i>Scroll down to unroll. It reads right to left.</i></span>
+        <span class="snd-hint zh-only">点右上角「听」开启声音。</span>
+        <span class="snd-hint en-only">Tap 听 at the top for sound.</span>
+      </div>
+    </article>`;
+  }
+  if(st.kind==='epilogue'){
+    return `<article class="panel epilogue" data-id="epilogue">
+      <div class="epi" data-reveal>
+        <p class="zh-p zh-only">1068年离开眉山之后，他再也没有回过家。</p>
+        <p class="en-p en-only">After he left Meishan in 1068, he never went home again.</p>
+        <p class="zh-p zh-only">江水从他的家乡出发。他跟着它，一直走到了海边。</p>
+        <p class="en-p en-only">The river started at his home. He followed it all the way to the sea.</p>
+        <div class="epi-btns"><button type="button" class="btn" data-go="colophon">跋 · Colophon ↓</button><button type="button" class="btn" data-go="start">↺ 卷首 · Start</button></div>
+      </div>
+    </article>`;
+  }
+  const head = `<header class="ph" data-reveal>
+    <div class="ph-top"><h2 class="place ${st.zh.length>2?'long':''}" lang="zh">${st.zh}</h2><div class="seal" aria-hidden="true"><span>${st.seal||st.zh}</span></div></div>
+    <div class="meta"><span class="py">${st.py}</span><span class="enp">${st.en}</span><span class="era">${st.era}</span><span class="yrs">${st.yrs} · age ${st.age}</span>
+    ${st.exile?`<span class="ex">${NUM[st.exile]} · ${ORD[st.exile]} of the three</span>`:''}</div>
+  </header>`;
+  const story = `<div class="story" data-reveal>
+    ${st.pre?`<p class="pre zh-only" lang="zh">${st.pre}</p>`:''}
+    <p class="zh-p zh-only" lang="zh">${st.story.zh}</p>
+    <p class="en-p en-only">${st.story.en}</p>
+    ${st.poem&&st.poem.note?`<p class="znote zh-only" lang="zh">${st.poem.note.zh}</p>`:''}
+  </div>`;
+  let body = st.poem ? poemHTML(st,st.poem) : '';
+  if(st.dongpo) body += `<div class="dongpo" data-reveal><div class="dp-zh" lang="zh">${ch('东坡',0)}</div>
+    <p class="dp-cap"><span class="zh-only">东坡居士</span><span class="en-only">Dongpo Jushi, the Layman of the East Slope. The name stuck. Most Chinese readers know him as Su Dongpo.</span></p></div>`;
+  if(st.fig) body += `<div class="fig" data-reveal><div class="bignum">${st.fig.num}</div><div class="figcap"><span class="zh-only">${st.fig.zh}</span><span class="en-only">${st.fig.en}</span></div></div>`;
+  if(st.lushan) body += `<div class="lushan" data-reveal>
+    <svg viewBox="0 0 320 172" aria-hidden="true"><defs><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".75"/><stop offset="1" stop-color="currentColor" stop-opacity=".05"/></linearGradient></defs>
+    <path id="lsPath" d="${lushanPath(0)}" fill="url(#lsg)"/></svg>
+    <input type="range" id="lsRange" min="0" max="100" value="0" aria-label="Walk around Mount Lu: from across to end-on">
+    <div class="ls-labels"><span><b lang="zh">横看成岭</b><i>seen across: a ridge</i></span><span><b lang="zh">侧成峰</b><i>end-on: a peak</i></span></div>
+  </div>`;
+  if(st.causeway) body += `<div class="causeway" data-reveal>
+    <div class="fig"><div class="bignum">2.8<small>km</small></div><div class="figcap"><span class="zh-only">苏堤，六桥</span><span class="en-only">Su Causeway, built from dredged lake mud, six bridges</span></div></div>
+    ${causewaySVG()}</div>`;
+  if(st.lychee) body += `<div class="lychee" data-reveal>
+    <div class="fig"><div class="bignum" data-count="300">300</div><div class="figcap"><span class="zh-only">日啖荔枝三百颗</span><span class="en-only">lychees a day, one dot each</span></div></div>
+    ${lycheeSVG()}</div>`;
+  const moon = st.moon?`<div class="moon" aria-hidden="true" style="--r:${st.moon.r}px;top:${st.moon.top};left:${st.moon.left}"></div>`:'';
+  const crows = st.night?`<svg class="crows" viewBox="0 0 240 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+    <path d="M20 30 q7 -8 13 0 q6 -8 13 0"/><path d="M78 14 q5 -6 10 0 q5 -6 10 0"/><path d="M130 40 q8 -9 15 0 q7 -9 15 0"/><path d="M188 20 q5 -6 9 0 q5 -6 9 0"/><path d="M60 54 q4 -5 8 0 q4 -5 8 0"/></g></svg>`:'';
+  return `<article class="panel ${st.night?'night':''}" data-id="${st.id}" id="st-${st.id}">${moon}${crows}${head}${story}${body}</article>`;
+}
+track.innerHTML = S.map(panelHTML).join('');
+const near = document.createElementNS('http://www.w3.org/2000/svg','svg');
+near.id='near'; near.setAttribute('aria-hidden','true'); track.prepend(near);
+const panels=[...track.querySelectorAll('.panel')];
+
+// chronology
+$('#chron tbody').innerHTML = CHRON.map(r=>`<tr class="${r[5]?'ex':''}"><td class="y">${r[0]}</td><td class="a">${r[1]}</td><td class="p">${r[2]}</td><td><span class="en-only">${r[3]}</span><span class="zh-only">${r[4]}</span></td></tr>`).join('');
+
+/* ---------------- noise & terrain ---------------- */
+function hash(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function noise(x){const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return hash(i)*(1-u)+hash(i+1)*u}
+function fbm(x){let v=0,a=.5,f=1;for(let o=0;o<5;o++){v+=a*noise(x*f);f*=2.03;a*=.5}return v}
+function ridge(x,seed){const v=fbm(x/360+seed);return Math.max(0,Math.pow(v,1.6)*2.1-.14)+.05*fbm(x/55+seed*3)}
+function terr(X,key){
+  if(X>=S[0].C) return S[0][key]||0;
+  for(let i=0;i<S.length-1;i++){const a=S[i],b=S[i+1];
+    if(X<=a.C&&X>=b.C){let t=(a.C-X)/(a.C-b.C||1);t=t*t*(3-2*t);return (a[key]||0)*(1-t)+(b[key]||0)*t}}
+  return S[S.length-1][key]||0;
+}
+
+/* ---------------- layout ---------------- */
+let vw=0,H=0,T=0,smax=0,reveals=[],G=[],ready=false,cur=0,target=0,riverY;
+let pastRect;
+function measure(){
+  vw=stage.clientWidth; H=stage.clientHeight;
+  stage.style.setProperty('--H',H+'px');
+  const tr=track.getBoundingClientRect(); T=tr.width;
+  panels.forEach((el,i)=>{const r=el.getBoundingClientRect(),st=S[i];
+    st.L=r.left-tr.left; st.R=r.right-tr.left; st.C=(st.L+st.R)/2;
+    const h=el.querySelector('.ph'); if(h){const hr=h.getBoundingClientRect(); st.A=hr.left-tr.left+hr.width/2} else st.A=st.C;});
+  reveals=[...track.querySelectorAll('[data-reveal]')].map(el=>{const r=el.getBoundingClientRect();return{el,l:r.left-tr.left,r:r.right-tr.left,on:el.classList.contains('on')}});
+  G=S.filter(s=>s.lat);
+  smax=Math.max(0,T-vw);
+  scroller.style.height=(smax/K+H)+'px';
+  riverY=X=>H*.745+H*.011*Math.sin(X/290)+H*.007*Math.sin(X/113+1.3);
+  buildLayers();
+  rain.width=vw*devicePixelRatio; rain.height=H*devicePixelRatio;
+  ready=true;
+}
+function gradDef(id,y1,y2,o1,o2){return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${y1}" x2="0" y2="${y2}"><stop offset="0" stop-color="currentColor" stop-opacity="${o1}"/><stop offset="1" stop-color="currentColor" stop-opacity="${o2}"/></linearGradient>`}
+function buildLayers(){
+  const step=12;
+  for(const L of [{el:farEl,p:.42,base:.70,k:.42,seed:11,op:.17},{el:midEl,p:.68,base:.745,k:.24,seed:47,op:.26}]){
+    const W=Math.ceil(L.p*T+vw); let d=`M0 ${H}`;
+    for(let u=0;u<=W;u+=step){const X=(u-vw/2)/L.p;
+      const a=L.seed===11?terr(X,'far'):(terr(X,'far')*.7+terr(X,'near')*.3);
+      d+=` L${u} ${(H*L.base-a*H*L.k*ridge(u/L.p,L.seed)).toFixed(1)}`;}
+    d+=` L${W} ${H}Z`;
+    L.el.setAttribute('width',W);L.el.setAttribute('height',H);L.el.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    L.el.innerHTML=`<defs>${gradDef('g'+L.seed,H*(L.base-L.k*1.1),H*L.base+6,L.op,0)}</defs><path d="${d}" fill="url(#g${L.seed})"/>`;
+  }
+  // near hills (world coords)
+  let d=`M0 ${H}`;
+  for(let X=0;X<=T;X+=step){const sea=terr(X,'sea'),a=terr(X,'near')*(1-sea);
+    d+=` L${X} ${(H*(.985-.13*a)-a*H*.11*ridge(X,3)).toFixed(1)}`;}
+  d+=` L${T} ${H}Z`;
+  // river
+  const x0=byId.meishan.A+50, x1=byId.epilogue.C;
+  const top=[],bot=[];
+  for(let X=x0;X>=x1;X-=10){const q=(x0-X)/(x0-x1);
+    let w=(1.1+11*Math.pow(q,.85))*Math.min(1,(X-x1)/700)*Math.min(1,(x0-X)/90+.25);
+    const y=riverY(X);top.push(`${X.toFixed(0)} ${(y-w/2).toFixed(1)}`);bot.push(`${X.toFixed(0)} ${(y+w/2).toFixed(1)}`);}
+  const rd='M'+top.join(' L')+' L'+bot.reverse().join(' L')+'Z';
+  // ripples
+  let rp='';
+  for(let X=x0-40;X>x1+300;X-=58){const h=hash(X*.13),q=(x0-X)/(x0-x1),w=1.1+11*Math.pow(q,.85);
+    const side=h>.5?1:-1,y=riverY(X)+side*(w/2+5+hash(X*.7)*11),len=12+hash(X*.31)*30;
+    rp+=`M${X.toFixed(0)} ${y.toFixed(1)} q${(-len/2).toFixed(1)} -2.2 ${(-len).toFixed(1)} 0 `;}
+  // sea waves near Danzhou
+  let wv='';
+  for(let X=0;X<=T;X+=46){if(terr(X,'sea')<.35)continue;
+    for(let j=0;j<5;j++){const y=H*(.795+j*.04)+hash(X+j*17)*7,len=20+hash(X*.3+j)*26,x=X+hash(X+j)*30;
+      wv+=`M${x.toFixed(0)} ${y.toFixed(1)} q${(-len/4).toFixed(1)} -4 ${(-len/2).toFixed(1)} 0 t${(-len/2).toFixed(1)} 0 `;}}
+  near.setAttribute('width',T);near.setAttribute('height',H);near.setAttribute('viewBox',`0 0 ${T} ${H}`);
+  near.innerHTML=`<defs>${gradDef('gn',H*.72,H,.34,.1)}<clipPath id="past"><rect id="pastRect" x="0" y="0" width="${T}" height="${H}"/></clipPath></defs>
+    <path d="${d}" fill="url(#gn)"/>
+    <path d="${wv}" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1"/>
+    <path d="${rp}" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width=".9"/>
+    <path d="${rd}" fill="currentColor" fill-opacity=".16"/>
+    <path d="${rd}" fill="currentColor" fill-opacity=".86" clip-path="url(#past)"/>`;
+  pastRect=near.querySelector('#pastRect');
+}
+
+/* ---------------- map & timeline ---------------- */
+const mx=lon=>6+(lon-102)/21*108, my=lat=>6+(38-lat)/21*108;
+(function buildMap(){
+  let g='';
+  for(let lo=105;lo<=120;lo+=5)g+=`<line x1="${mx(lo)}" y1="4" x2="${mx(lo)}" y2="116" stroke="currentColor" stroke-opacity=".12" stroke-width=".5"/>`;
+  for(let la=20;la<=35;la+=5)g+=`<line x1="4" y1="${my(la)}" x2="116" y2="${my(la)}" stroke="currentColor" stroke-opacity=".12" stroke-width=".5"/><text x="3" y="${my(la)-1.5}" font-size="5" fill="currentColor" opacity=".45" font-family="IBM Plex Mono,monospace">${la}°N</text>`;
+  g+=`<text x="${mx(110)+1.5}" y="115" font-size="5" fill="currentColor" opacity=".45" font-family="IBM Plex Mono,monospace">110°E</text>`;
+  const pts=S.filter(s=>s.lat);
+  g+=`<polyline points="${pts.map(s=>mx(s.lon).toFixed(1)+','+my(s.lat).toFixed(1)).join(' ')}" fill="none" stroke="var(--moss)" stroke-opacity=".45" stroke-width=".8" stroke-dasharray="1.5 1.5"/>`;
+  g+=`<polyline id="mapDone" points="" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>`;
+  const labels={meishan:'眉',kaifeng:'汴',hangzhou:'杭',mizhou:'密',huangzhou:'黄',lushan:'庐',huizhou:'惠',danzhou:'儋',changzhou:'常',mianchi:'渑'};
+  for(const s of pts){if(!labels[s.id])continue;const ex=!!s.exile;
+    g+=`<circle cx="${mx(s.lon)}" cy="${my(s.lat)}" r="${ex?2.1:1.5}" fill="${ex?'var(--seal)':'currentColor'}"/><text x="${mx(s.lon)+3}" y="${my(s.lat)+2}" font-size="6.5" fill="${ex?'var(--seal)':'currentColor'}" font-family="Noto Serif SC,serif">${labels[s.id]}</text>`;}
+  g+=`<circle id="mapNow" cx="${mx(103.83)}" cy="${my(30.05)}" r="3" fill="none" stroke="var(--seal)" stroke-width="1.3"/>`;
+  $('#map').innerHTML=g;
+})();
+const tl=$('#tl');
+S.filter(s=>s.lat).forEach(s=>{
+  const b=document.createElement('button');b.type='button';b.className='tl-tick'+(s.exile?' ex':'');
+  b.style.right=((s.year-1037)/64*100)+'%';b.title=`${s.zh} · ${s.yrs}`;b.setAttribute('aria-label',`${s.en}, ${s.yrs}`);
+  b.addEventListener('click',()=>jumpTo(s.id));tl.appendChild(b);
+});
+
+/* ---------------- navigation ---------------- */
+function jumpTo(id){
+  const st=byId[id];if(!st)return;
+  const s=Math.min(smax,Math.max(0,T-vw/2-st.A));
+  window.scrollTo({top:scroller.offsetTop+s/K,behavior:'auto'});
+}
+track.addEventListener('click',e=>{
+  const j=e.target.closest('.jump');if(j){jumpTo(j.dataset.to);return}
+  const g=e.target.closest('[data-go]');
+  if(g){ if(g.dataset.go==='start') window.scrollTo({top:0}); else $('#colophon').scrollIntoView({behavior:reduce?'auto':'smooth'}); }
+});
+$('#toStart').addEventListener('click',()=>window.scrollTo({top:0}));
+window.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,textarea'))return;
+  const inStage=scrollY<scroller.offsetTop+scroller.offsetHeight-H;
+  if(!inStage)return;
+  if(e.key==='ArrowLeft'){window.scrollBy({top:vw*.55/K});e.preventDefault()}
+  if(e.key==='ArrowRight'){window.scrollBy({top:-vw*.55/K});e.preventDefault()}
+});
+window.addEventListener('wheel',e=>{
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&scrollY<scroller.offsetTop+scroller.offsetHeight-H){window.scrollBy(0,-e.deltaX/K);e.preventDefault()}
+},{passive:false});
+
+// line linking between Chinese columns and English lines
+let hlKey='';
+function setHL(pid,l){
+  const key=pid+'|'+l; if(key===hlKey)return; hlKey=key;
+  track.querySelectorAll('.hl').forEach(n=>n.classList.remove('hl'));
+  if(pid==null)return;
+  track.querySelectorAll(`[data-pid="${pid}"] [data-l="${l}"]`).forEach(n=>n.classList.add('hl'));
+  if(typeof AU!=='undefined')AU.line(+l);
+}
+track.addEventListener('pointerover',e=>{
+  const n=e.target.closest('[data-l]');
+  if(!n){setHL(null);return}
+  const w=n.closest('[data-pid]'); if(w) setHL(w.dataset.pid,n.dataset.l);
+});
+
+// Lushan slider
+let lsAuto=null;
+document.addEventListener('input',e=>{if(e.target.id==='lsRange'){if(lsAuto){cancelAnimationFrame(lsAuto);lsAuto=null}$('#lsPath').setAttribute('d',lushanPath(e.target.value/100))}});
+function lushanSweep(){
+  if(reduce)return;const r=$('#lsRange'),p=$('#lsPath'),t0=performance.now();
+  const go=t=>{const k=Math.min(1,(t-t0)/3200),v=Math.sin(k*Math.PI)*.85;r.value=Math.round(v*100);p.setAttribute('d',lushanPath(v));if(k<1)lsAuto=requestAnimationFrame(go);else lsAuto=null};
+  lsAuto=requestAnimationFrame(go);
+}
+function onReveal(el){
+  if(typeof AU!=='undefined')AU.onReveal(el);
+  if(el.classList.contains('lushan'))lushanSweep();
+  const n=el.querySelector('[data-count]');
+  if(n&&!reduce){const N=+n.dataset.count,t0=performance.now();const go=t=>{const k=Math.min(1,(t-t0)/1600);n.textContent=Math.round(N*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
+}
+
+/* ---------------- language & theme ---------------- */
+function store(k,v){try{v===undefined?null:localStorage.setItem(k,v)}catch(_){}}
+function load(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setLang(l){
+  root.dataset.lang=l;
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  store('ub-lang',l);
+  if(ready){const f=smax?cur/smax:0;measure();const s=f*smax;cur=target=s;window.scrollTo({top:scroller.offsetTop+s/K})}
+}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+let inkColor='#1e1b17';
+function syncTheme(){$('#themeBtn').textContent=isDark()?'昼':'夜';inkColor=getComputedStyle(root).getPropertyValue('--ink').trim()||inkColor}
+$('#themeBtn').addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';store('ub-theme',root.dataset.theme);syncTheme()});
+mq.addEventListener&&mq.addEventListener('change',syncTheme);
+const savedT=load('ub-theme');if(savedT)root.dataset.theme=savedT;
+root.dataset.lang=load('ub-lang')||'both';
+document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===root.dataset.lang));
+syncTheme();
+
+/* ---------------- HUD ---------------- */
+function hav(a,b,c,d){const R=6371,r=Math.PI/180,dl=(c-a)*r,dn=(d-b)*r;const h=Math.sin(dl/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const out={y:$('#rYear'),e:$('#rEra'),p:$('#rPlace'),a:$('#rAge'),c:$('#rCoord'),k:$('#rKm'),w:$('#rAway')};
+const last={};
+function put(k,v){if(last[k]!==v){last[k]=v;out[k].textContent=v}}
+const mapDone=()=>document.getElementById('mapDone'), mapNow=()=>document.getElementById('mapNow');
+function hud(Xb){
+  const g0=G[0];
+  if(Xb>g0.A-1){put('y','引首');put('e','卷首 · frontispiece');put('p','—');put('a','—');put('c','—');put('k','—');put('w','—');
+    $('#tlNow').style.right='0%';mapDone().setAttribute('points','');mapNow().setAttribute('cx',mx(g0.lon));mapNow().setAttribute('cy',my(g0.lat));return}
+  let i=0,t=0,a,b;
+  for(i=0;i<G.length;i++){a=G[i];b=G[i+1];
+    if(!b||Xb>=a.L){t=0;break}
+    if(Xb>b.A){t=(a.L-Xb)/(a.L-b.A);t=t*t*(3-2*t);break}
+  }
+  if(!b)t=0;
+  const year=b?a.year+(b.year-a.year)*t:a.year, lat=b?a.lat+(b.lat-a.lat)*t:a.lat, lon=b?a.lon+(b.lon-a.lon)*t:a.lon;
+  const y=Math.floor(year);
+  put('y',String(y));
+  put('e',t<.5?a.era:b.era);
+  put('p',t>0.02&&t<.98&&b?`${a.zh} → ${b.zh}`:(t<.5?a.zh:b.zh));
+  put('a',String(y-1037));
+  put('c',`${lat.toFixed(2)}°N ${lon.toFixed(2)}°E`);
+  put('k',Math.round(hav(30.05,103.83,lat,lon)).toLocaleString('en-US')+' km');
+  put('w',y>=1068?`${y-1068} 年 · yrs`:'—');
+  $('#tlNow').style.right=((year-1037)/64*100).toFixed(2)+'%';
+  const pts=G.slice(0,i+1).map(s=>mx(s.lon).toFixed(1)+','+my(s.lat).toFixed(1));pts.push(mx(lon).toFixed(1)+','+my(lat).toFixed(1));
+  mapDone().setAttribute('points',pts.join(' '));mapNow().setAttribute('cx',mx(lon).toFixed(1));mapNow().setAttribute('cy',my(lat).toFixed(1));
+}
+
+/* ---------------- rain (Calming the Wind and Waves) ---------------- */
+const rctx=rain.getContext('2d');
+const drops=Array.from({length:180},()=>({x:Math.random(),y:Math.random(),l:.5+Math.random(),v:.6+Math.random()*.7}));
+let rainOn=false;
+function drawRain(I){
+  const w=rain.width,h=rain.height;
+  if(I<=.01||reduce){if(rainOn){rctx.clearRect(0,0,w,h);rainOn=false}return}
+  rainOn=true;rctx.clearRect(0,0,w,h);rctx.strokeStyle=inkColor;rctx.lineWidth=devicePixelRatio;rctx.globalAlpha=.3*I;rctx.beginPath();
+  const n=Math.floor(drops.length*I);
+  for(let k=0;k<n;k++){const d=drops[k];d.y+=.02*d.v;d.x-=.005*d.v;if(d.y>1){d.y-=1.05;d.x=Math.random()}if(d.x<0)d.x+=1;
+    const x=d.x*w,y=d.y*h,L=20*d.l*devicePixelRatio;rctx.moveTo(x,y);rctx.lineTo(x-L*.25,y+L)}
+  rctx.stroke();
+}
+const smooth=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+
+/* ---------------- sound: everything synthesised live ---------------- */
+const AU=(()=>{
+  let ctx=null,on=false,master,wet,dry,river,riverF,rainG,seaG,droneG,white,lastUpd=0,lastLine=0;
+  // guqin standard tuning (正调) open strings C D F G A c d, extended an octave
+  const QIN=[130.81,146.83,174.61,196.00,220.00,261.63,293.66,349.23,392.00,440.00,523.25,587.33];
+  const CONTOUR=[0,2,1,3,2,4,3,1,2,0];
+  function noiseBuf(brown){const n=ctx.sampleRate*4,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);let l=0;
+    for(let i=0;i<n;i++){const w=Math.random()*2-1;if(brown){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w}return b}
+  function loop(buf){const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.start();return s}
+  function impulse(sec){const n=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(2,n,ctx.sampleRate);
+    for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}return b}
+  function init(){
+    ctx=new(window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain();master.gain.value=0;
+    const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);
+    const conv=ctx.createConvolver();conv.buffer=impulse(3.6);
+    wet=ctx.createGain();wet.gain.value=.4;wet.connect(conv);conv.connect(master);
+    dry=ctx.createGain();dry.connect(master);
+    const brown=noiseBuf(true);white=noiseBuf(false);
+    river=ctx.createGain();river.gain.value=0;riverF=ctx.createBiquadFilter();riverF.type='lowpass';riverF.frequency.value=500;
+    loop(brown).connect(riverF);riverF.connect(river);river.connect(dry);
+    rainG=ctx.createGain();rainG.gain.value=0;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=.5;
+    loop(white).connect(bp);bp.connect(rainG);rainG.connect(dry);
+    seaG=ctx.createGain();seaG.gain.value=0;const sf=ctx.createBiquadFilter();sf.type='lowpass';sf.frequency.value=380;
+    loop(brown).connect(sf);sf.connect(seaG);seaG.connect(dry);seaG.connect(wet);
+    droneG=ctx.createGain();droneG.gain.value=0;
+    [[55,.5],[82.4,.25],[110.3,.12]].forEach(([f,a])=>{const o=ctx.createOscillator();o.frequency.value=f;const g=ctx.createGain();g.gain.value=a;o.connect(g);g.connect(droneG);o.start()});
+    droneG.connect(dry);droneG.connect(wet);
+  }
+  function pluck(f,t0=0,vel=.5,harm=false){
+    if(!on)return;const t=ctx.currentTime+t0,dur=harm?4.5:2.8;
+    const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vel*.2,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(harm?6000:2600,t);lp.frequency.exponentialRampToValueAtTime(harm?2500:650,t+1.5);
+    const parts=harm?[[2,1],[4,.22]]:[[1,1],[2,.45],[3,.18],[4,.07]];
+    parts.forEach(([m,a])=>{const o=ctx.createOscillator();o.type=harm?'sine':'triangle';
+      o.frequency.setValueAtTime(f*m*1.012,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.12); // slide into pitch (吟)
+      if(!harm){const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=5.2;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*m*.004,t+.6);
+        lfo.connect(lg);lg.connect(o.frequency);lfo.start(t);lfo.stop(t+dur)}
+      const og=ctx.createGain();og.gain.value=a;o.connect(og);og.connect(lp);o.start(t);o.stop(t+dur+.1)});
+    lp.connect(g);g.connect(dry);g.connect(wet);
+  }
+  function thock(t0=0){ // seal pressed onto paper
+    if(!on)return;const t=ctx.currentTime+t0,o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(68,t+.12);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.25);
+    o.connect(g);g.connect(dry);o.start(t);o.stop(t+.3);
+  }
+  function bell(f=146.83,t0=0,vel=.5){
+    if(!on)return;const t=ctx.currentTime+t0;
+    [[1,1,9],[2.76,.5,5],[5.4,.3,3],[8.93,.16,2],[.5,.4,10]].forEach(([m,a,d])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*m;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a*vel*.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+      o.connect(g);g.connect(dry);g.connect(wet);o.start(t);o.stop(t+d+.1)});
+  }
+  function drip(t0){
+    const t=ctx.currentTime+t0,s=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),g=ctx.createGain();
+    s.buffer=white;s.playbackRate.value=.6+Math.random();hp.type='highpass';hp.frequency.value=2500+Math.random()*3000;
+    g.gain.setValueAtTime(.05+Math.random()*.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.03);
+    s.connect(hp);hp.connect(g);g.connect(dry);s.start(t,Math.random()*3,.04);
+  }
+  function seedOf(id){let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%997;return h}
+  function onReveal(el){
+    if(!on)return;
+    const panel=el.closest('.panel'),id=panel?panel.dataset.id:'';
+    if(el.classList.contains('ph')){
+      thock();
+      if(id==='wutai')bell(73.42,.3,.5);
+      if(id==='changzhou')bell(146.83,.4,.8);
+      if(panel&&panel.querySelector('.moon'))[9,10,11].forEach((k,i)=>pluck(QIN[k]/2,.5+i*.5,.25,true));
+    }
+    if(el.classList.contains('poem')){
+      const n=el.querySelectorAll('.col').length,base=2+seedOf(id)%4;
+      for(let i=0;i<n;i++){const k=Math.min(QIN.length-1,base+CONTOUR[i%CONTOUR.length]);pluck(QIN[k],i*.17,i===0?.6:.38,i===n-1)}
+    }
+    if(el.classList.contains('dongpo')){pluck(QIN[0],0,.6);pluck(QIN[3],.4,.45)}
+    if(el.classList.contains('causeway'))[0,1,2,3,4,5].forEach(i=>pluck(QIN[3+i],i*.2,.35)); // six bridges
+    if(el.classList.contains('lychee'))for(let i=0;i<12;i++)pluck(QIN[7+(i%5)],.1+i*.1,.16,true);
+    if(el.classList.contains('fig')&&id==='wutai')bell(55,.2,.6);
+    if(el.classList.contains('epi'))bell(146.83,.2,.5);
+  }
+  function line(l){
+    if(!on)return;const now=performance.now();if(now-lastLine<120)return;lastLine=now;
+    pluck(QIN[(l*2+3)%QIN.length],0,.4,l%3===2);
+  }
+  function update(Xb,rainI,now){
+    if(!on||now-lastUpd<80)return;lastUpd=now;const t=ctx.currentTime;
+    const m=byId.meishan,e=byId.epilogue,x0=m.A+50,x1=e.C;
+    let water=0;
+    if(Xb<x0&&Xb>x1){const q=(x0-Xb)/(x0-x1);water=(.25+.45*Math.pow(q,.85))*Math.min(1,(Xb-x1)/700)*Math.min(1,(x0-Xb)/90+.25)}
+    const sea=terr(Xb,'sea'),night=terr(Xb,'night');
+    river.gain.setTargetAtTime(water*(1-.6*sea)*(1-.5*night),t,.4);
+    riverF.frequency.setTargetAtTime(320+520*water+90*Math.sin(now/3100),t,.5);
+    rainG.gain.setTargetAtTime(rainI*.45,t,.2);
+    seaG.gain.setTargetAtTime(sea*(.32+.24*Math.sin(now/1150)),t,.6);
+    droneG.gain.setTargetAtTime(night*.11,t,.8);
+    if(rainI>.05)for(let k=0;k<Math.round(rainI*5);k++)drip(Math.random()*.08);
+  }
+  async function toggle(){
+    if(!ctx)init();on=!on;
+    if(on){await ctx.resume();master.gain.setTargetAtTime(.9,ctx.currentTime,.5);bell(146.83,.05,.35)}
+    else{master.gain.setTargetAtTime(0,ctx.currentTime,.2);setTimeout(()=>{if(!on)ctx.suspend()},900)}
+    return on;
+  }
+  document.addEventListener('visibilitychange',()=>{if(!ctx||!on)return;document.hidden?ctx.suspend():ctx.resume()});
+  return{toggle,onReveal,line,update};
+})();
+$('#soundBtn').addEventListener('click',async e=>{
+  const b=e.currentTarget;let st=false;
+  try{st=await AU.toggle()}catch(_){st=false}
+  b.setAttribute('aria-pressed',st);b.textContent=st?'♪ 听':'听';
+});
+
+/* ---------------- frame loop ---------------- */
+function onScroll(){target=Math.min(smax,Math.max(0,(scrollY-scroller.offsetTop)*K))}
+window.addEventListener('scroll',onScroll,{passive:true});
+let lastTx=null;
+function frame(now){
+  requestAnimationFrame(frame);
+  if(!ready)return;
+  const diff=target-cur;
+  cur=(reduce||Math.abs(diff)<.3)?target:cur+diff*.12;
+  const Xb=T-vw/2-cur;
+  if(lastTx!==cur){
+    lastTx=cur;
+    track.style.transform=`translate3d(${(vw/2-Xb).toFixed(2)}px,0,0)`;
+    farEl.style.transform=`translate3d(${(-.42*Xb).toFixed(2)}px,0,0)`;
+    midEl.style.transform=`translate3d(${(-.68*Xb).toFixed(2)}px,0,0)`;
+    if(pastRect){pastRect.setAttribute('x',Xb.toFixed(1));pastRect.setAttribute('width',Math.max(0,T-Xb).toFixed(1))}
+    const off=vw/2-Xb;
+    for(const r of reveals){if(!r.on&&r.r+off>vw*.2&&r.l+off<vw){r.on=true;r.el.classList.add('on');onReveal(r.el)}}
+    hud(Xb);
+  }
+  // boat
+  const m=byId.meishan, e=byId.epilogue;
+  const vis=Xb<m.A+60?(Xb>e.L+vw*.1?1:.0):0;
+  boat.style.opacity=vis;
+  const bob=reduce?0:Math.sin(now/900)*1.6;
+  const y=riverY(Xb), slope=(riverY(Xb-10)-riverY(Xb+10))/20;
+  boat.style.transform=`translate3d(0,${(y-26+bob).toFixed(1)}px,0) rotate(${(Math.atan(slope)*-57.3*.6+(reduce?0:Math.sin(now/1300)*1.2)).toFixed(2)}deg)`;
+  // rain + slanting sun
+  const d=byId.dingfengbo; const t=(d.R-Xb)/(d.R-d.L);
+  const rI=smooth(-.05,.12,t)*(1-smooth(.5,.66,t));
+  drawRain(rI);
+  AU.update(Xb,rI,now);
+  glow.style.opacity=(smooth(.5,.68,t)*(1-smooth(.95,1.2,t))).toFixed(3);
+}
+
+function relayout(){const f=smax?cur/smax:0;measure();const s=f*smax;cur=target=s;window.scrollTo({top:scroller.offsetTop+s/K})}
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(relayout,160)});
+measure();onScroll();cur=target;
+requestAnimationFrame(frame);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{relayout();syncTheme()});
+})();
+</script>
+</body>
+</html>
