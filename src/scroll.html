@@ -18,15 +18,16 @@
   --en:"Cormorant Garamond","EB Garamond",Garamond,"Times New Roman",serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   --grain:.42;
+  --night-bg:#1e1b17; --night-fg:#e2d5ba;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#15130f; --card:#1d1a15; --ink:#e3d8c1; --seal:#d4593e; --moss:#8fae9a; --moon:#efe5cc; --sun:#e2b25a; --grain:.14;
+    --paper:#15130f; --card:#1d1a15; --ink:#e3d8c1; --seal:#d4593e; --moss:#8fae9a; --moon:#efe5cc; --sun:#e2b25a; --grain:.14; --night-bg:#050403; --night-fg:#e3d8c1;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#15130f; --card:#1d1a15; --ink:#e3d8c1; --seal:#d4593e; --moss:#8fae9a; --moon:#efe5cc; --sun:#e2b25a; --grain:.14;
+  --paper:#15130f; --card:#1d1a15; --ink:#e3d8c1; --seal:#d4593e; --moss:#8fae9a; --moon:#efe5cc; --sun:#e2b25a; --grain:.14; --night-bg:#050403; --night-fg:#e3d8c1;
   color-scheme:dark;
 }
 body{background:var(--paper);color:var(--ink);font-family:var(--en);-webkit-font-smoothing:antialiased}
@@ -50,8 +51,8 @@ button{font:inherit;color:inherit}
 /* ---------- panels ---------- */
 .panel{position:relative;z-index:1;flex:none;height:100%;box-sizing:border-box;display:flex;flex-direction:row-reverse;align-items:center;
   gap:clamp(30px,3.6vw,64px);padding:100px clamp(56px,6vw,128px) calc(var(--H,700px)*.29);color:var(--ink)}
-.panel.night{color:var(--paper)}
-.panel.night::before{content:"";position:absolute;inset:78px 0 calc(var(--H,700px)*.235) 0;background:var(--ink);opacity:.92;z-index:-1;
+.panel.night{color:var(--night-fg)}
+.panel.night::before{content:"";position:absolute;inset:78px 0 calc(var(--H,700px)*.235) 0;background:var(--night-bg);opacity:.94;z-index:-1;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .ph{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
 .ph-top{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:12px}
@@ -77,6 +78,7 @@ button{font:inherit;color:inherit}
 
 .poem{flex:none;margin:0}
 .cols{writing-mode:vertical-rl;display:flex;flex-direction:column;align-items:flex-start;gap:.5em;font-family:var(--brush);font-size:clamp(17px,3.25svh,31px);line-height:1.12}
+.cols.long{font-size:clamp(15px,2.75svh,26px)}
 .col{white-space:nowrap;cursor:default;letter-spacing:.06em}
 .c{display:inline-block;opacity:.13;filter:blur(.7px);transition:opacity 1s ease var(--d,0ms),filter 1s ease var(--d,0ms),color .25s}
 .on .c{opacity:1;filter:none}
@@ -101,7 +103,12 @@ button{font:inherit;color:inherit}
 .trans li.hl{color:var(--seal)}
 .tnote{margin:.9em 0 0;font-size:.84em;opacity:.7;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);padding-top:.6em}
 
-.moon{position:absolute;z-index:-1;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;background:var(--moon);
+.sky{flex:none;align-self:flex-start;margin-top:3svh;display:flex;flex-direction:column;align-items:center;gap:calc(var(--r)*.5 + 10px)}
+.sky-cap{margin:0;max-width:150px;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5;opacity:.72}
+.sky-cap .zh-only{display:block;font-family:var(--zh);font-size:12.5px;letter-spacing:0;text-transform:none}
+.moon svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.m-dark{fill:color-mix(in srgb,var(--paper) 76%,var(--ink) 24%)}
+.moon{position:relative;flex:none;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;background:var(--moon);
   box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 5%,transparent),0 0 calc(var(--r)*.9) calc(var(--r)*.55) color-mix(in srgb,var(--ink) 8%,transparent),0 0 calc(var(--r)*2.4) calc(var(--r)*1.1) color-mix(in srgb,var(--ink) 5%,transparent)}
 
 /* widgets */
@@ -127,13 +134,40 @@ button{font:inherit;color:inherit}
 .lychee svg{width:min(200px,56vw);height:auto;display:block}
 .lychee circle{fill:var(--seal);opacity:.14;transition:opacity .35s ease var(--d,0ms)}
 .lychee.on circle{opacity:.9}
-.crows{position:absolute;top:96px;left:12%;width:min(240px,50vw);z-index:0;color:var(--paper);opacity:.75}
+.crows{position:absolute;top:96px;left:12%;width:min(240px,50vw);z-index:0;color:var(--night-fg);opacity:.75}
+
+/* snow prints (Mianchi) */
+.snow{flex:none;display:flex;flex-direction:column;gap:8px;width:min(270px,72vw)}
+.snow svg{width:100%;height:auto;display:block;color:var(--ink);overflow:visible}
+.snow .pr{opacity:0}
+.snow .pr path{stroke:var(--night-bg)}
+.snow.on .pr{animation:print 16s ease calc(var(--d) + .8s) both}
+@keyframes print{0%{opacity:0}3%{opacity:.8}55%{opacity:.8}100%{opacity:.22}}
+.snow .goose{opacity:0}
+.snow.on .goose{animation:fly 2.6s cubic-bezier(.5,0,.8,.6) 2.7s both}
+@keyframes fly{0%{opacity:.9;transform:translate(0,0)}100%{opacity:0;transform:translate(-150px,-96px) scale(.55)}}
+.wcap{margin:0;font-size:15px;line-height:1.4}
+.wcap .zh-only{display:block;font-family:var(--zh);font-size:13.5px;margin-bottom:3px}
+.wcap .num{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;opacity:.75;display:block;margin-top:5px}
+/* tally (Crow Terrace) */
+.tally{flex:none;display:flex;flex-direction:row-reverse;align-items:center;gap:22px}
+.tally-svg{width:92px;height:auto;display:block}
+.tally-svg path{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .28s ease var(--d)}
+.tally.on .tally-svg path{stroke-dashoffset:0}
+/* moonlit courtyard (Chengtian) */
+.court{flex:none;display:flex;flex-direction:column;gap:8px;width:min(290px,74vw)}
+.court svg{width:100%;height:auto;display:block;color:var(--ink)}
+/* the Dipper turning (Danzhou) */
+.dipper{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(230px,62vw)}
+.dipper svg{width:100%;height:auto;display:block;color:currentColor;overflow:visible}
+.dp-h{font-family:var(--mono);font-size:12px;fill:currentColor}
+#rope{position:absolute;top:0;left:0;z-index:0;pointer-events:none;color:var(--ink)}
 
 /* prologue / epilogue */
 .prologue{min-width:100vw;justify-content:center}
 .pro-title{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:14px}
-.pro-zh{writing-mode:vertical-rl;font-family:var(--brush);font-weight:400;font-size:clamp(66px,13svh,136px);line-height:1;margin:0;animation:inkin 2.4s ease both}
-@keyframes inkin{from{opacity:.2;filter:blur(3px)}to{opacity:1;filter:none}}
+.pro-zh{writing-mode:vertical-rl;font-family:var(--brush);font-weight:400;font-size:clamp(60px,11svh,124px);line-height:1;margin:0;animation:inkin 1.4s ease both}
+@keyframes inkin{from{opacity:.4;filter:blur(1.5px)}to{opacity:1;filter:none}}
 .pro-lede{flex:none;width:min(300px,76vw);display:flex;flex-direction:column;gap:10px}
 .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:0}
 .pro-en{font-family:var(--en);font-weight:500;font-size:clamp(34px,5svh,52px);line-height:1;margin:0;text-wrap:balance}
@@ -220,6 +254,8 @@ tr.ex td.p{color:var(--seal)}
   .row-coord{display:none!important}
   .en-p{font-size:16.5px}
   .tl-end{display:none}
+  .trans{width:min(340px,86vw);font-size:14px;line-height:1.3}
+  .trans ol{gap:.3em}
 }
 /* short windows: the text band is low, so shrink the corner cards to one line */
 @media (max-height:620px){
@@ -235,7 +271,7 @@ tr.ex td.p{color:var(--seal)}
   .story{width:min(480px,84vw);gap:8px}
   .en-p{font-size:15px;line-height:1.35}
   .zh-p,.pre{font-size:13px;line-height:1.7}
-  .trans{width:min(500px,86vw);font-size:13.5px;line-height:1.28}
+  .trans{width:min(500px,86vw);font-size:13.5px;line-height:1.24}
   .trans ol{gap:.22em}
   .tcap{margin-bottom:.4em}
   .tnote{margin-top:.5em;padding-top:.4em}
@@ -244,9 +280,14 @@ tr.ex td.p{color:var(--seal)}
   .cols{font-size:14.5px}.cols.long{font-size:12px}
   .ph{flex-direction:row-reverse;align-items:flex-start;gap:12px}
   .lushan{width:min(260px,70vw);gap:6px}
+  .sky{margin-top:0;gap:10px}.sky .moon{width:calc(var(--r)*1.25);height:calc(var(--r)*1.25)}.tally-svg{width:62px}.snow,.court{width:min(220px,64vw)}.dipper{width:min(124px,40vw)}.dipper .wcap{font-size:13px}
+  .panel{padding-bottom:calc(var(--H,460px)*.265)}
+  .hint{font-size:13px;gap:4px;width:min(250px,56vw)}.hint .zh-only{font-size:12.5px}.arrow{font-size:26px}
+  .epi{gap:8px}.epi .en-p{font-size:17px}.epi .zh-p{font-size:14px}.pro-zh{font-size:50px}
 }
 @media (prefers-reduced-motion:reduce){
-  .c,.seal,.lychee circle,.pro-zh{transition:none;animation:none}
+  .c,.seal,.lychee circle,.pro-zh,.tally-svg path,.snow .pr,.snow .goose{transition:none;animation:none}
+  .snow .pr{opacity:.7}.tally-svg path{stroke-dashoffset:0}
   .arrow{animation:none}
 }
 </style>
@@ -308,7 +349,8 @@ tr.ex td.p{color:var(--seal)}
     <h2 id="coTitle">跋<span>Colophon</span></h2>
     <div class="notes">
       <div><h3>How to read it</h3><p>Chinese handscrolls open from right to left, an arm's length at a time. Scrolling down unrolls this one. The river is one line from his birthplace to his death. It widens as it goes, the way the Min joins the Yangtze and the Yangtze reaches the sea.</p></div>
-      <div><h3>The moons</h3><p>None of the moons are drawn. Painters call the method 烘云托月, "wash the clouds to hold up the moon": the sky around it is shaded and the moon is left as bare paper.</p></div>
+      <div><h3>The moons</h3><p>None of the moons are drawn. Painters call the method 烘云托月, "wash the clouds to hold up the moon": the sky around it is shaded and the moon is left as bare paper. Each one is in the phase of the night the poem names: the 12th of a lunar month is waxing, the 15th full, the 20th waning.</p></div>
+      <div><h3>The rope</h3><p>A rope ties the boat to a post at the river's source in Meishan and pays out behind it the whole way. It lets go only at the very end: 身如不系之舟, a body like a boat that no one has tied.</p></div>
       <div><h3>The seals</h3><p>Poems before 1082 carry the seal 子瞻, Zizhan, his courtesy name. From Huangzhou on they carry 东坡, Dongpo, the name he took from the slope he farmed.</p></div>
       <div><h3>Ages and dates</h3><p>Ages are counted the Western way; Chinese sources usually add one (虚岁). Dates follow the reign eras he wrote in, with Western years beside them.</p></div>
       <div><h3>The corner readout</h3><p>Kilometres are straight-line distances from Meishan, from modern coordinates. His real routes, mostly by river and road, were far longer. He left home in 1068 and never went back.</p></div>
@@ -350,7 +392,7 @@ const S = [
  poem:{tzh:'欧阳修《与梅圣俞书》',era:'嘉祐二年',ten:'Ouyang Xiu, letter to Mei Yaochen',year:'1057',by:'欧阳修',
   cols:['老夫当避路','放他出一头地'],
   en:['This old man ought to get out of the way','and let him rise a head above the rest.']}},
-{id:'mianchi',zh:'渑池',py:'Miǎnchí',en:'Mianchi, on the road west',era:'嘉祐六年',yrs:'1061',age:'24',year:1061,lat:34.77,lon:111.76,far:.5,near:.4,
+{id:'mianchi',snow:true,zh:'渑池',py:'Miǎnchí',en:'Mianchi, on the road west',era:'嘉祐六年',yrs:'1061',age:'24',year:1061,lat:34.77,lon:111.76,far:.5,near:.4,
  story:{en:'On his way to his first post at Fengxiang he parted from Su Zhe for the first time. Years before, the brothers had stayed at a temple in Mianchi and written a poem on its wall. Su Zhe sent a poem remembering it. This was the answer.',
         zh:'赴凤翔任签判，兄弟第一次分别。当年二人曾借宿渑池僧舍，在壁上题诗。苏辙寄诗怀旧，他写了这首作答。'},
  poem:{tzh:'和子由渑池怀旧',era:'嘉祐六年',ten:'Answering Ziyou, remembering Mianchi',year:'1061',seal:'子瞻',
@@ -363,27 +405,27 @@ const S = [
  poem:{tzh:'饮湖上初晴后雨（其二）',era:'熙宁六年',ten:'Drinking on the lake: sun, then rain',year:'1073',seal:'子瞻',
   cols:['水光潋滟晴方好','山色空蒙雨亦奇','欲把西湖比西子','淡妆浓抹总相宜'],
   en:['Water shimmering, brimming: lovely in the sun.','Hills dim and hazy: strange and fine in the rain.','If I compare West Lake to Xi Shi, the famous beauty,','light powder or heavy paint, it always suits her.']}},
-{id:'mizhou',zh:'密州',py:'Mìzhōu',en:'Mizhou, Shandong',era:'熙宁八年 乙卯',yrs:'1075',age:'38',year:1075,lat:35.99,lon:119.41,far:.4,near:.3,moon:{r:30,top:'20%',left:'8%'},
+{id:'mizhou',zh:'密州',py:'Mìzhōu',en:'Mizhou, Shandong',era:'熙宁八年 乙卯',yrs:'1075',age:'38',year:1075,lat:35.99,lon:119.41,far:.4,near:.3,moon:{r:30,d:20,zh:'正月二十日夜 · 亏凸月',en:'20th night, 1st month · waning gibbous'},
  story:{en:'His first wife, Wang Fu, died in 1065 at 26. Ten years later, on the night of the 20th of the first month, he dreamed he was home and she was at the little window doing her hair. It is often called the first ci poem written to mourn a wife.',
         zh:'原配王弗1065年病逝，年仅二十六岁（虚岁二十七）。十年后的正月二十日夜，他梦见回到家乡，她正在小窗前梳妆。这常被称作第一首悼亡词。'},
  poem:{tzh:'江城子',tsub:'乙卯正月二十日夜记梦',era:'熙宁八年',ten:'To the tune “River Town”: a dream on the night of the 20th, first month',year:'1075',seal:'子瞻',
   cols:['十年生死两茫茫','不思量　自难忘','千里孤坟　无处话凄凉','纵使相逢应不识','尘满面　鬓如霜','夜来幽梦忽还乡','小轩窗　正梳妆','相顾无言　惟有泪千行','料得年年肠断处','明月夜　短松冈'],
   en:['Ten years, the living and the dead, both lost in the blur.','I don’t try to think of you. I can’t forget.','Your lone grave is a thousand li away. There is nowhere to tell how cold it is.','Even if we met, you would not know me,','dust all over my face, my temples white as frost.','Last night in a deep dream I was suddenly home:','at the little window, you were doing your hair.','We looked at each other and said nothing. Only tears, a thousand lines of them.','I know the place that breaks my heart each year:','the moonlit night, the low hill of young pines.']}},
-{id:'mizhou2',zh:'密州',py:'Mìzhōu',en:'Mizhou, Mid-Autumn',era:'熙宁九年 丙辰中秋',yrs:'1076',age:'39',year:1076,lat:35.99,lon:119.41,far:.4,near:.3,moon:{r:84,top:'14%',left:'34%'},
+{id:'mizhou2',zh:'密州',py:'Mìzhōu',en:'Mizhou, Mid-Autumn',era:'熙宁九年 丙辰中秋',yrs:'1076',age:'39',year:1076,lat:35.99,lon:119.41,far:.4,near:.3,moon:{r:84,d:15,zh:'八月十五 · 满月',en:'15th night, 8th month · full'},
  pre:'丙辰中秋，欢饮达旦，大醉，作此篇，兼怀子由。',
  story:{en:'His own preface: “Mid-Autumn, the year Bingchen. Drank happily until dawn, very drunk. Wrote this, thinking also of Ziyou.” He had not seen his brother in years. Almost every Chinese reader can recite the last two lines.',
         zh:'这是他的自序。兄弟已多年未见。最后两句，几乎每个中国人都会背。'},
  poem:{tzh:'水调歌头',tsub:'丙辰中秋',era:'熙宁九年',ten:'To the tune “Prelude to the Water Melody”',year:'1076',seal:'子瞻',
   cols:['明月几时有　把酒问青天','不知天上宫阙　今夕是何年','我欲乘风归去','又恐琼楼玉宇　高处不胜寒','起舞弄清影　何似在人间','转朱阁　低绮户　照无眠','不应有恨　何事长向别时圆','人有悲欢离合','月有阴晴圆缺　此事古难全','但愿人长久　千里共婵娟'],
   en:['Bright moon, when did you first appear? I raise my cup and ask the blue sky.','I don’t know, in the palaces of heaven, what year it is tonight.','I would ride the wind and go home up there,','but I fear those towers of jade: too cold, so high.','I rise and dance with my clear shadow. How could heaven compare with being here among people?','It turns past red pavilions, stoops into silk-hung doors, shines on the sleepless.','It should hold no grudge. So why is it always full when we are apart?','People have sorrow and joy, parting and meeting;','the moon has dark and bright, full and waning. Since ancient times this was never whole.','I only wish us long lives, to share her beauty a thousand li apart.']}},
-{id:'wutai',zh:'乌台',py:'Wūtái',en:'Crow Terrace, the Censorate jail',era:'元丰二年',yrs:'1079',age:'42',year:1079,lat:34.80,lon:114.31,far:.1,near:.12,night:true,
+{id:'wutai',tally:true,zh:'乌台',py:'Wūtái',en:'Crow Terrace, the Censorate jail',era:'元丰二年',yrs:'1079',age:'42',year:1079,lat:34.80,lon:114.31,far:.1,near:.12,night:true,
  story:{en:'Censors searched his published poems for slander against the court. He was arrested at his post in Huzhou and jailed in the Censorate, called the Crow Terrace for the crows that nested in its cypresses. Sure he would be executed, he wrote two farewell poems to his brother.',
         zh:'御史从他刊行的诗文里搜寻“讪谤朝廷”的句子。他在湖州任上被捕，押入御史台狱。台中柏树上多乌鸦，故称“乌台”。自料必死，他写诗诀别子由。'},
  poem:{tzh:'狱中寄子由（节）',era:'元丰二年',ten:'From prison, to Ziyou',year:'1079',seal:'子瞻',
   cols:['是处青山可埋骨','他年夜雨独伤神','与君世世为兄弟','更结来生未了因'],
   en:['Any green hill will do to bury my bones.','But in years to come, on rainy nights, you will grieve alone.','Let you and me be brothers in every life,','and tie again, in the next one, what this one left undone.'],
   note:{en:'Night rain: as young men the brothers promised to retire together one day and lie in facing beds, listening to the rain.',zh:'夜雨：兄弟年轻时曾约定，将来一同退隐，“夜雨对床”。'}},
- fig:{num:'≈130',zh:'天，关押在御史台狱',en:'days in the Censorate jail, 18th of the 8th month to 28th of the 12th'}},
+ fig:{num:'≈130',zh:'天，关押在御史台狱。二十六个“正”字，一笔一天',en:'days in the Censorate jail, 18th of the 8th month to 28th of the 12th. Counted the Chinese way: 26 × 正, one stroke a day'}},
 {id:'huangzhou',zh:'黄州',py:'Huángzhōu',en:'Huangzhou, on the Yangtze',era:'元丰三年至七年',yrs:'1080–1084',age:'43–47',year:1080,lat:30.45,lon:114.87,far:.45,near:.35,exile:1,
  story:{en:'He was released at the end of the lunar year and sent to Huangzhou with an empty title, barred from signing any official papers. He had little money. A friend got him the use of some abandoned army land on a slope east of town. He farmed it and named himself after it.',
         zh:'元丰二年岁末出狱，贬为黄州团练副使，“不得签书公事”。生活拮据，友人马正卿替他申请到城东一块废弃的营地。他在坡上躬耕，以地为号。'},
@@ -395,13 +437,13 @@ const S = [
  poem:{tzh:'定风波',era:'元丰五年',ten:'To the tune “Calming the Wind and Waves”',year:'1082',seal:'东坡',
   cols:['莫听穿林打叶声','何妨吟啸且徐行','竹杖芒鞋轻胜马　谁怕','一蓑烟雨任平生','料峭春风吹酒醒　微冷','山头斜照却相迎','回首向来萧瑟处','归去　也无风雨也无晴'],
   en:['Don’t listen to the rain tearing through the woods and beating on the leaves.','Why not chant and whistle, and keep walking slowly?','Bamboo staff and straw sandals, lighter than a horse. Who’s afraid?','One straw cape in the misty rain: let my whole life go like this.','A sharp spring wind blows me sober. A little cold.','On the hilltop, the slanting sun comes out to meet me.','I look back at the place where it was bleak.','Going home: no wind and rain, and no clear sky either.']}},
-{id:'chibi',zh:'赤壁',seal:'黄州',py:'Chìbì',en:'Red Cliff, outside Huangzhou',era:'元丰五年',yrs:'1082',age:'45',year:1082.4,lat:30.47,lon:114.86,far:.65,near:.5,moon:{r:30,top:'16%',left:'6%'},
+{id:'chibi',zh:'赤壁',seal:'黄州',py:'Chìbì',en:'Red Cliff, outside Huangzhou',era:'元丰五年',yrs:'1082',age:'45',year:1082.4,lat:30.47,lon:114.86,far:.65,near:.5,moon:{r:30,zh:'一尊还酹江月',en:'one cup poured out to the river moon'},
  story:{en:'Below a red cliff outside Huangzhou he imagined the battle of Red Cliff, fought in 208. This was probably not the real site, and the poem hedges with “people say”. He pictured the young general Zhou Yu, then himself, grey too early. The same year he wrote both Red Cliff rhapsodies.',
         zh:'黄州城外有赤鼻矶。他在这里怀想公元208年的赤壁之战。这里多半不是古战场，词里也只说“人道是”。他想起年轻的周瑜，又看见早生华发的自己。同一年，他还写了前后《赤壁赋》。'},
  poem:{tzh:'念奴娇',tsub:'赤壁怀古（节）',era:'元丰五年',ten:'To the tune “Niannu’s Charms”: remembering the past at Red Cliff (excerpt)',year:'1082',seal:'东坡',
   cols:['大江东去','浪淘尽　千古风流人物','故垒西边　人道是','三国周郎赤壁','︙','故国神游','多情应笑我　早生华发','人生如梦','一尊还酹江月'],
   en:['The great river flows east.','Its waves have washed away the heroes of a thousand ages.','West of the old ramparts, people say,','is the Red Cliff of young Zhou, in the Three Kingdoms.','…','My mind wanders through that old country.','Anyone tender-hearted would laugh at me: grey hair so soon.','A life is like a dream.','I pour one cup out to the river and the moon.']}},
-{id:'chengtian',zh:'承天寺',seal:'黄州',py:'Chéngtiān Sì',en:'Chengtian Temple, Huangzhou',era:'元丰六年',yrs:'1083',age:'46',year:1083,lat:30.45,lon:114.87,far:.3,near:.2,moon:{r:46,top:'15%',left:'30%'},
+{id:'chengtian',zh:'承天寺',seal:'黄州',py:'Chéngtiān Sì',en:'Chengtian Temple, Huangzhou',era:'元丰六年',yrs:'1083',age:'46',year:1083,lat:30.45,lon:114.87,far:.3,near:.2,moon:{r:46,d:12,zh:'十月十二日夜 · 盈凸月',en:'12th night, 10th month · waxing gibbous'},court:true,
  story:{en:'The 12th night of the 10th month. He was undressing for bed when moonlight came in the door. With no one to share it, he walked to Chengtian Temple to find his friend Zhang Huaimin, who was also awake. The whole piece is 85 characters.',
         zh:'元丰六年十月十二日夜，正要睡下，月色照进门来。想到无人同乐，他便去承天寺找张怀民。怀民也还没睡。全文只有八十五个字。'},
  poem:{tzh:'记承天寺夜游（节）',era:'元丰六年',ten:'A night walk at Chengtian Temple (excerpt)',year:'1083',seal:'东坡',
@@ -425,7 +467,7 @@ const S = [
   cols:['罗浮山下四时春','卢橘杨梅次第新','日啖荔枝三百颗','不辞长作岭南人'],
   en:['Below Mount Luofu it is spring in every season.','Loquats, then bayberries, each fresh in its turn.','Three hundred lychees a day,','and I wouldn’t mind staying a southerner for good.']},
  lychee:true},
-{id:'danzhou',zh:'儋州',py:'Dānzhōu',en:'Danzhou, Hainan Island',era:'绍圣四年至元符三年',yrs:'1097–1100',age:'60–63',year:1097,lat:19.52,lon:109.58,far:.12,near:0,sea:1,exile:3,moon:{r:38,top:'16%',left:'10%'},
+{id:'danzhou',zh:'儋州',py:'Dānzhōu',en:'Danzhou, Hainan Island',era:'绍圣四年至元符三年',yrs:'1097–1100',age:'60–63',year:1097,lat:19.52,lon:109.58,far:.12,near:0,sea:1,exile:3,moon:{r:38,d:20,zh:'六月二十日夜 · 亏凸月',en:'20th night, 6th month · waning gibbous'},dipper:true,
  story:{en:'At 60 he was sent to the farthest edge of the empire: Danzhou, across the strait on Hainan. He took only his youngest son, Su Guo, and said goodbye to the family as if for death. Turned out of official lodging, he built a thatched hut and taught local students. In 1100 a pardon came. He crossed back at night.',
         zh:'六十岁，他被贬到帝国最远的边缘：海南儋州。只带幼子苏过渡海，与家人作死别。被逐出官舍后，他结茅而居，为当地学子讲学。1100年遇赦北归，夜渡琼州海峡。'},
  poem:{tzh:'六月二十日夜渡海',era:'元符三年',ten:'Crossing the sea on the night of the 20th, sixth month',year:'1100',seal:'东坡',
@@ -533,6 +575,78 @@ function lycheeSVG(){
   for(let i=0;i<300;i++){const col=i%20,row=Math.floor(i/20);c+=`<circle cx="${5+col*9.5}" cy="${5+row*9.5}" r="3.2" style="--d:${i*5}ms"/>`;}
   return `<svg viewBox="0 0 196 148" role="img" aria-label="Three hundred dots, one per lychee">${c}</svg>`;
 }
+// a moon in the phase of the night the poem names (lunar day d is about d-1 days after new moon)
+function moonHTML(m){
+  const r=m.r; let shade='';
+  if(m.d){
+    const ph=2*Math.PI*(m.d-1)/29.53, wax=ph<=Math.PI, c=Math.cos(wax?ph:2*Math.PI-ph), sg=wax?1:-1, pts=[];
+    for(let i=0;i<=40;i++){const t=-Math.PI/2+Math.PI*i/40;pts.push([-sg*r*Math.cos(t),r*Math.sin(t)])}
+    for(let i=40;i>=0;i--){const t=-Math.PI/2+Math.PI*i/40;pts.push([sg*r*c*Math.cos(t),r*Math.sin(t)])}
+    shade=`<path class="m-dark" d="M${pts.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join(' L')}Z"/>`;
+  }
+  return `<div class="sky" data-reveal style="--r:${r}px"><div class="moon"><svg viewBox="${-r} ${-r} ${2*r} ${2*r}" aria-hidden="true">${shade}</svg></div>
+    <p class="sky-cap"><span class="zh-only" lang="zh">${m.zh}</span><span class="en-only">${m.en}</span></p></div>`;
+}
+function rng(seed){let x=seed;return()=>{x=(x*16807)%2147483647;return x/2147483647}}
+// goose prints in snow; the goose flies on, the snow fills the prints back in
+function snowSVG(){
+  const foot=`<path d="M0 0 L-7 -8 M0 0 L0 -10 M0 0 L7 -8 M-7 -8 Q-3 -6 0 -10 Q3 -6 7 -8" stroke-linecap="round"/>`;
+  let pr='';
+  for(let i=0;i<8;i++){const x=246-i*25,y=112+(i%2?5:-3),rot=-90+(i%2?-8:8);
+    pr+=`<g class="pr" style="--d:${i*190}ms" transform="translate(${x} ${y}) rotate(${rot})">${foot}</g>`;}
+  return `<svg viewBox="0 0 260 150" aria-hidden="true">
+    <defs><linearGradient id="snowG" x1="0" x2="1"><stop offset="0" stop-color="var(--moon)" stop-opacity="0"/><stop offset=".14" stop-color="var(--moon)" stop-opacity=".8"/><stop offset=".86" stop-color="var(--moon)" stop-opacity=".8"/><stop offset="1" stop-color="var(--moon)" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0 101 Q70 93 130 97 Q200 92 260 100 L260 128 Q190 133 130 127 Q60 132 0 129Z" fill="url(#snowG)"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">${pr}</g>
+    <g class="goose" transform="translate(48 96)"><g transform="translate(-10 -12)"><path d="M0 12 Q10 0 20 10 Q30 -4 44 2 Q32 6 24 14 Q14 18 0 12Z M40 3 l7 -3 l-5 5Z" fill="currentColor"/></g></g>
+  </svg>`;
+}
+// 26 tally characters 正, five strokes each, one stroke a day
+function tallySVG(){
+  const per=7,cell=22,cols=4,ST=['M2 2H14','M8 2V14','M8 8H12.5','M4 8V14','M1 14H15'];let p='';
+  for(let i=0;i<26;i++){const x=(cols-1-Math.floor(i/per))*cell+3,y=(i%per)*cell+3;
+    ST.forEach((d,k)=>{p+=`<path d="${d}" transform="translate(${x} ${y})" pathLength="1" style="--d:${(i*5+k)*36}ms"/>`});}
+  return `<svg class="tally-svg" viewBox="0 0 ${cols*cell} ${per*cell}" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${p}</g></svg>`;
+}
+// moonlight on the courtyard: shadows of bamboo and cypress, wavering like water-weeds
+function courtSVG(){
+  const R=rng(83);let sh='';
+  [[214,44,128,140],[236,50,160,142],[188,42,112,118]].forEach(([x1,y1,x2,y2])=>{
+    sh+=`<path d="M${x1} ${y1} L${x2} ${y2}" stroke-width="3"/>`;
+    for(let k=1;k<6;k++){const t=k/6,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;sh+=`<path d="M${(x-3).toFixed(1)} ${(y-2).toFixed(1)} l6 1" stroke-width="1.6"/>`;
+      for(let j=0;j<3;j++){const a=-150+R()*80,l=12+R()*9,rx=(x+(R()-.5)*8).toFixed(1),ry=(y+(R()-.5)*6).toFixed(1);
+        sh+=`<path d="M0 0 q${(l/2).toFixed(1)} -2.6 ${l.toFixed(1)} 0 q${(-l/2).toFixed(1)} 2.6 ${(-l).toFixed(1)} 0Z" transform="translate(${rx} ${ry}) rotate(${a.toFixed(0)})" fill="currentColor" stroke="none"/>`;}}
+  });
+  for(let c=0;c<3;c++){const cx=40+c*34+R()*10,cy=78+R()*40;
+    for(let j=0;j<16;j++){const a=R()*6.28,d=R()*16;sh+=`<circle cx="${(cx+Math.cos(a)*d*1.5).toFixed(1)}" cy="${(cy+Math.sin(a)*d*.8).toFixed(1)}" r="${(1.8+R()*2.4).toFixed(1)}" fill="currentColor" stroke="none"/>`;}}
+  const anim=reduce?'':`<animate attributeName="baseFrequency" dur="11s" values=".012 .05;.016 .062;.012 .05" repeatCount="indefinite"/>`;
+  return `<svg viewBox="0 0 260 160" aria-hidden="true"><defs>
+      <filter id="ripple" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="turbulence" baseFrequency=".012 .05" numOctaves="2" seed="4">${anim}</feTurbulence><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+      <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="var(--moon)" stop-opacity=".95"/><stop offset=".6" stop-color="var(--moon)" stop-opacity=".7"/><stop offset="1" stop-color="var(--moon)" stop-opacity="0"/></radialGradient>
+      <radialGradient id="poolM" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <mask id="poolMask"><ellipse cx="132" cy="94" rx="130" ry="64" fill="url(#poolM)"/></mask></defs>
+    <ellipse cx="132" cy="94" rx="130" ry="64" fill="url(#pool)"/>
+    <g mask="url(#poolMask)"><g filter="url(#ripple)" stroke="var(--night-bg)" fill="none" opacity=".55" style="color:var(--night-bg)">${sh}</g></g>
+  </svg>`;
+}
+// the Big Dipper turning about the pole; the sky turns 15 degrees an hour
+const DIPPER=[[11.062,61.75,1.8],[11.031,56.38,2.4],[11.897,53.69,2.4],[12.257,57.03,3.3],[12.900,55.96,1.8],[13.399,54.93,2.2],[13.792,49.31,1.9]];
+function dipperSVG(){
+  const k=2.25,LST=18,P=DIPPER.map(([ra,dec,m])=>{const r=(90-dec)*k,a=(LST-ra)*15*Math.PI/180;return[-r*Math.sin(a),-r*Math.cos(a),Math.max(1.3,3.9-m*.75)]});
+  const ln=i=>P[i][0].toFixed(1)+' '+P[i][1].toFixed(1);
+  let ticks='';for(let h=0;h<24;h++){const a=h*15*Math.PI/180,r0=h%6?103:98;ticks+=`<path d="M${(Math.sin(a)*r0).toFixed(1)} ${(-Math.cos(a)*r0).toFixed(1)} L${(Math.sin(a)*108).toFixed(1)} ${(-Math.cos(a)*108).toFixed(1)}"/>`}
+  return `<svg viewBox="-118 -118 236 236" aria-hidden="true">
+    <circle r="108" fill="none" stroke="currentColor" stroke-opacity=".25"/>
+    <g stroke="currentColor" stroke-opacity=".45" stroke-width="1">${ticks}</g>
+    <path d="M-5 0H5M0 -5V5" stroke="currentColor" stroke-width="1.2"/>
+    <text x="7" y="13" font-size="10" fill="currentColor" opacity=".7" font-family="Noto Serif SC,serif">北极</text>
+    <g id="dipG">
+      <path d="M${ln(0)} L${ln(1)} L${ln(2)} L${ln(3)} Z M${ln(3)} L${ln(4)} L${ln(5)} L${ln(6)}" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width=".9"/>
+      ${P.map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${q[2].toFixed(1)}" fill="currentColor"/>`).join('')}
+    </g>
+    <text id="dipH" class="dp-h" x="0" y="-80" text-anchor="middle">+0.0 h</text>
+  </svg>`;
+}
 function panelHTML(st){
   if(st.kind==='prologue'){
     const p=byId.changzhou.poem;
@@ -581,7 +695,14 @@ function panelHTML(st){
   let body = st.poem ? poemHTML(st,st.poem) : '';
   if(st.dongpo) body += `<div class="dongpo" data-reveal><div class="dp-zh" lang="zh">${ch('东坡',0)}</div>
     <p class="dp-cap"><span class="zh-only">东坡居士</span><span class="en-only">Dongpo Jushi, the Layman of the East Slope. The name stuck. Most Chinese readers know him as Su Dongpo.</span></p></div>`;
-  if(st.fig) body += `<div class="fig" data-reveal><div class="bignum">${st.fig.num}</div><div class="figcap"><span class="zh-only">${st.fig.zh}</span><span class="en-only">${st.fig.en}</span></div></div>`;
+  if(st.snow) body += `<div class="snow" data-reveal>${snowSVG()}
+    <p class="wcap"><span class="zh-only" lang="zh">泥上偶然留指爪，鸿飞那复计东西。</span><span class="en-only">Prints left by chance in the snow. The goose is gone, east or west.</span><span class="num">1056 题壁 wrote on the wall · 1061 壁坏 the wall had crumbled</span></p></div>`;
+  if(st.court) body += `<div class="court" data-reveal>${courtSVG()}
+    <p class="wcap"><span class="zh-only" lang="zh">庭下如积水空明……盖竹柏影也。</span><span class="en-only">Not water-weeds: the shadows of bamboo and cypress, on moonlight.</span></p></div>`;
+  if(st.dipper) body += `<div class="dipper" data-reveal>${dipperSVG()}
+    <p class="wcap" style="text-align:center"><span class="zh-only" lang="zh">斗转：北斗绕北极，每小时转 15°</span><span class="en-only">The Dipper turns about the pole, 15° an hour. Scroll to turn it.</span></p></div>`;
+  if(st.fig&&st.tally) body += `<div class="tally" data-reveal>${tallySVG()}<div class="fig"><div class="bignum">${st.fig.num}</div><div class="figcap"><span class="zh-only">${st.fig.zh}</span><span class="en-only">${st.fig.en}</span></div></div></div>`;
+  else if(st.fig) body += `<div class="fig" data-reveal><div class="bignum">${st.fig.num}</div><div class="figcap"><span class="zh-only">${st.fig.zh}</span><span class="en-only">${st.fig.en}</span></div></div>`;
   if(st.lushan) body += `<div class="lushan" data-reveal>
     <svg viewBox="0 0 320 172" aria-hidden="true"><defs><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".75"/><stop offset="1" stop-color="currentColor" stop-opacity=".05"/></linearGradient></defs>
     <path id="lsPath" d="${lushanPath(0)}" fill="url(#lsg)"/></svg>
@@ -594,14 +715,17 @@ function panelHTML(st){
   if(st.lychee) body += `<div class="lychee" data-reveal>
     <div class="fig"><div class="bignum" data-count="300">300</div><div class="figcap"><span class="zh-only">日啖荔枝三百颗</span><span class="en-only">lychees a day, one dot each</span></div></div>
     ${lycheeSVG()}</div>`;
-  const moon = st.moon?`<div class="moon" aria-hidden="true" style="--r:${st.moon.r}px;top:${st.moon.top};left:${st.moon.left}"></div>`:'';
+  const moon = st.moon?moonHTML(st.moon):'';
   const crows = st.night?`<svg class="crows" viewBox="0 0 240 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
     <path d="M20 30 q7 -8 13 0 q6 -8 13 0"/><path d="M78 14 q5 -6 10 0 q5 -6 10 0"/><path d="M130 40 q8 -9 15 0 q7 -9 15 0"/><path d="M188 20 q5 -6 9 0 q5 -6 9 0"/><path d="M60 54 q4 -5 8 0 q4 -5 8 0"/></g></svg>`:'';
-  return `<article class="panel ${st.night?'night':''}" data-id="${st.id}" id="st-${st.id}">${moon}${crows}${head}${story}${body}</article>`;
+  return `<article class="panel ${st.night?'night':''}" data-id="${st.id}" id="st-${st.id}">${crows}${head}${story}${moon}${body}</article>`;
 }
 track.innerHTML = S.map(panelHTML).join('');
 const near = document.createElementNS('http://www.w3.org/2000/svg','svg');
 near.id='near'; near.setAttribute('aria-hidden','true'); track.prepend(near);
+const ropeSv = document.createElementNS('http://www.w3.org/2000/svg','svg');
+ropeSv.id='rope'; ropeSv.setAttribute('aria-hidden','true'); near.after(ropeSv);
+let ropePath=null;
 const panels=[...track.querySelectorAll('.panel')];
 
 // chronology
@@ -621,7 +745,9 @@ function terr(X,key){
 
 /* ---------------- layout ---------------- */
 let vw=0,H=0,T=0,smax=0,reveals=[],G=[],ready=false,cur=0,target=0,riverY;
-let pastRect;
+let pastRect,RX0=0,RX1=0;
+function riverW(X){const q=Math.min(1,Math.max(0,(RX0-X)/(RX0-RX1)));
+  return (1.1+11*Math.pow(q,.85))*Math.max(0,Math.min(1,(X-RX1)/700))*Math.max(0,Math.min(1,(RX0-X)/90+.25))}
 function measure(){
   vw=stage.clientWidth; H=stage.clientHeight;
   stage.style.setProperty('--H',H+'px');
@@ -656,10 +782,10 @@ function buildLayers(){
     d+=` L${X} ${(H*(.985-.13*a)-a*H*.11*ridge(X,3)).toFixed(1)}`;}
   d+=` L${T} ${H}Z`;
   // river
-  const x0=byId.meishan.A+50, x1=byId.epilogue.C;
+  const x0=byId.meishan.A+50, x1=byId.epilogue.C; RX0=x0; RX1=x1;
   const top=[],bot=[];
-  for(let X=x0;X>=x1;X-=10){const q=(x0-X)/(x0-x1);
-    let w=(1.1+11*Math.pow(q,.85))*Math.min(1,(X-x1)/700)*Math.min(1,(x0-X)/90+.25);
+  for(let X=x0;X>=x1;X-=10){
+    const w=riverW(X);
     const y=riverY(X);top.push(`${X.toFixed(0)} ${(y-w/2).toFixed(1)}`);bot.push(`${X.toFixed(0)} ${(y+w/2).toFixed(1)}`);}
   const rd='M'+top.join(' L')+' L'+bot.reverse().join(' L')+'Z';
   // ripples
@@ -680,6 +806,13 @@ function buildLayers(){
     <path d="${rd}" fill="currentColor" fill-opacity=".16"/>
     <path d="${rd}" fill="currentColor" fill-opacity=".86" clip-path="url(#past)"/>`;
   pastRect=near.querySelector('#pastRect');
+  // mooring post at the source, in Meishan
+  const py=riverY(x0);
+  ropeSv.setAttribute('width',T);ropeSv.setAttribute('height',H);ropeSv.setAttribute('viewBox',`0 0 ${T} ${H}`);
+  ropeSv.innerHTML=`<path d="M${x0} ${(py-22).toFixed(1)} V${(py+5).toFixed(1)}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="${x0}" cy="${(py-14).toFixed(1)}" rx="3.2" ry="1.6" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <path id="ropeP" d="" fill="none" stroke="currentColor" stroke-width="1.05" stroke-opacity=".7" stroke-linecap="round"/>`;
+  ropePath=ropeSv.querySelector('#ropeP');
 }
 
 /* ---------------- map & timeline ---------------- */
@@ -900,7 +1033,8 @@ const AU=(()=>{
     if(el.classList.contains('dongpo')){pluck(QIN[0],0,.6);pluck(QIN[3],.4,.45)}
     if(el.classList.contains('causeway'))[0,1,2,3,4,5].forEach(i=>pluck(QIN[3+i],i*.2,.35)); // six bridges
     if(el.classList.contains('lychee'))for(let i=0;i<12;i++)pluck(QIN[7+(i%5)],.1+i*.1,.16,true);
-    if(el.classList.contains('fig')&&id==='wutai')bell(55,.2,.6);
+    if((el.classList.contains('fig')||el.classList.contains('tally'))&&id==='wutai')bell(55,.2,.6);
+    if(el.classList.contains('snow'))[9,11].forEach((k,i)=>pluck(QIN[k],2.7+i*.35,.2,true));
     if(el.classList.contains('epi'))bell(146.83,.2,.5);
   }
   function line(l){
@@ -957,11 +1091,31 @@ function frame(now){
   }
   // boat
   const m=byId.meishan, e=byId.epilogue;
-  const vis=Xb<m.A+60?(Xb>e.L+vw*.1?1:.0):0;
+  const vis=Xb<RX0-38?(Xb>e.L+vw*.1?1:.0):0;
   boat.style.opacity=vis;
   const bob=reduce?0:Math.sin(now/900)*1.6;
   const y=riverY(Xb), slope=(riverY(Xb-10)-riverY(Xb+10))/20;
   boat.style.transform=`translate3d(0,${(y-26+bob).toFixed(1)}px,0) rotate(${(Math.atan(slope)*-57.3*.6+(reduce?0:Math.sin(now/1300)*1.2)).toFixed(2)}deg)`;
+  // the rope: tied at the source, paid out the whole way, let go at the end
+  if(ropePath){
+    const Xr=e.L+vw*.62, freed=Xb<Xr, Xs=(freed?Xr:Xb)+31;
+    const surf=X=>riverY(X)-riverW(X)/2-1+(reduce?0:.8*Math.sin(X/23+now/700));
+    let d='';
+    if(vis||freed){
+      const k=freed?smooth(0,1,(Xr-Xb)/110):0;
+      const sy=(riverY(Xs-31)-8+(freed?0:bob))*(1-k)+(surf(Xs)+1)*k;
+      const Xw=Xs+38*(1-k)+8;
+      d=`M${Xs.toFixed(1)} ${sy.toFixed(1)} Q${(Xs+12).toFixed(1)} ${(surf(Xw)+2).toFixed(1)} ${Xw.toFixed(1)} ${surf(Xw).toFixed(1)}`;
+      const Xend=Math.min(RX0,Xb+vw/2+40);
+      for(let X=Xw+14;X<Xend;X+=14)d+=` L${X.toFixed(1)} ${surf(X).toFixed(1)}`;
+      if(Xend>=RX0)d+=` L${RX0} ${(riverY(RX0)-14).toFixed(1)}`;
+      if(freed)d=`M${(Xs-9).toFixed(1)} ${(surf(Xs)+1).toFixed(1)} q4 -5 9 0 `+d.replace(/^M/,'L');
+    }
+    ropePath.setAttribute('d',d);
+  }
+  const dz=byId.danzhou, dg=document.getElementById('dipG');
+  if(dg){const tz=Math.min(1,Math.max(0,(dz.R-Xb)/(dz.R-dz.L))),hrs=4*tz,key=hrs.toFixed(2);
+    if(dg.dataset.k!==key){dg.dataset.k=key;dg.setAttribute('transform',`rotate(${(-15*hrs).toFixed(2)})`);document.getElementById('dipH').textContent=`+${hrs.toFixed(1)} h`}}
   // rain + slanting sun
   const d=byId.dingfengbo; const t=(d.R-Xb)/(d.R-d.L);
   const rI=smooth(-.05,.12,t)*(1-smooth(.5,.66,t));
