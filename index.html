@@ -256,7 +256,8 @@ tr.ex td.p{color:var(--seal)}
   .tnote{margin-top:.5em;padding-top:.4em}
   .place{font-size:44px}.place.long{font-size:32px}
   .ph{gap:8px}.meta{gap:1px}.meta .era{margin-top:2px}.meta .py{font-size:16px}
-  .cols{font-size:14.5px}
+  .cols{font-size:14.5px}.cols.long{font-size:12px}
+  .ph{flex-direction:row-reverse;align-items:flex-start;gap:12px}
   .lushan{width:min(260px,70vw);gap:6px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -502,7 +503,7 @@ function colsHTML(st,p){
 }
 function poemHTML(st,p,on=''){
   return `<figure class="poem ${on}" data-reveal data-pid="${st.id}">
-    <div class="cols" lang="zh">
+    <div class="cols${Math.max(...p.cols.map(c=>[...c].length))>12?' long':''}" lang="zh">
       <div class="ptitle"><span class="pt-name">${p.tzh}</span>${p.tsub?`<span class="pt-sub">${p.tsub}</span>`:''}<span class="pt-date">${p.era}</span></div>
       ${colsHTML(st,p)}
       <div class="sig"><span>${p.by||'苏轼'}</span>${p.seal?`<span class="sig-seal">${p.seal}</span>`:''}</div>
