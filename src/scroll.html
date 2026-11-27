@@ -221,6 +221,29 @@ tr.ex td.p{color:var(--seal)}
   .en-p{font-size:16.5px}
   .tl-end{display:none}
 }
+/* short windows: the text band is low, so shrink the corner cards to one line */
+@media (max-height:620px){
+  .hud-map{display:none}
+  .hud-read{width:auto;padding:5px 10px;display:flex;align-items:center;gap:12px}
+  .r-top{border:0;margin:0;padding:0}
+  .r-top b{font-size:22px}
+  .r-top span{display:none}
+  .hud-read dl div:not(:first-child){display:none}
+  .hud-read dt{display:none}
+  /* wider, shorter text blocks so they stay above the river */
+  .panel{padding-top:80px;padding-bottom:calc(var(--H,460px)*.25)}
+  .story{width:min(480px,84vw);gap:8px}
+  .en-p{font-size:15px;line-height:1.35}
+  .zh-p,.pre{font-size:13px;line-height:1.7}
+  .trans{width:min(500px,86vw);font-size:13.5px;line-height:1.28}
+  .trans ol{gap:.22em}
+  .tcap{margin-bottom:.4em}
+  .tnote{margin-top:.5em;padding-top:.4em}
+  .place{font-size:44px}.place.long{font-size:32px}
+  .ph{gap:8px}.meta{gap:1px}.meta .era{margin-top:2px}.meta .py{font-size:16px}
+  .cols{font-size:14.5px}
+  .lushan{width:min(260px,70vw);gap:6px}
+}
 @media (prefers-reduced-motion:reduce){
   .c,.seal,.lychee circle,.pro-zh{transition:none;animation:none}
   .arrow{animation:none}
